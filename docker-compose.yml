@@ -17,13 +17,14 @@ x-app-env: &app-env
   SMTP_PORT: ${SMTP_PORT:-1025}
   MAIL_FROM: ${MAIL_FROM:-JobConnect <no-reply@jobconnect.local>}
   MAILPIT_API_URL: ${MAILPIT_API_URL:-http://mailpit:8025}
-  STORAGE_DRIVER: ${STORAGE_DRIVER:-local}
+  STORAGE_DRIVER: ${STORAGE_DRIVER:-s3}
   STORAGE_LOCAL_DIR: /app/storage
-  S3_ENDPOINT: ${S3_ENDPOINT:-}
-  S3_REGION: ${S3_REGION:-}
-  S3_BUCKET: ${S3_BUCKET:-}
-  S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
-  S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+  S3_ENDPOINT: ${S3_ENDPOINT_INTERNAL:-http://minio:9000}
+  S3_PUBLIC_ENDPOINT: ${S3_PUBLIC_ENDPOINT:-http://localhost:9000}
+  S3_REGION: ${S3_REGION:-us-east-1}
+  S3_BUCKET: ${S3_BUCKET:-jobconnect}
+  S3_ACCESS_KEY_ID: ${MINIO_ROOT_USER:-minioadmin}
+  S3_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:-minioadmin}
   RETENTION_DAYS: ${RETENTION_DAYS:-7}
   MODEL_CACHE_DIR: /models
   HF_HUB_CACHE: /models
@@ -72,6 +73,37 @@ services:
       - "${MAILPIT_SMTP_PORT:-1025}:1025"
       - "${MAILPIT_UI_PORT:-8025}:8025"
 
+  # MinIO: S3 tương thích cho CV, bài nộp, file xuất. Console: http://localhost:9001
+  minio:
+    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    restart: unless-stopped
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin}
+    ports:
+      - "${MINIO_API_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - miniodata:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Tạo bucket (private) khi chưa có rồi thoát
+  minio-init:
+    image: minio/mc:RELEASE.2025-04-16T18-13-26Z
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin}
+      S3_BUCKET: ${S3_BUCKET:-jobconnect}
+    entrypoint: ["/bin/sh", "-c", "mc alias set local http://minio:9000 \"$MINIO_ROOT_USER\" \"$MINIO_ROOT_PASSWORD\" && mc mb --ignore-existing \"local/$S3_BUCKET\" && mc anonymous set none \"local/$S3_BUCKET\""]
+
   web:
     build:
       context: .
@@ -93,6 +125,8 @@ services:
         condition: service_healthy
       mailpit:
         condition: service_started
+      minio-init:
+        condition: service_completed_successfully
 
   worker:
     build:
@@ -121,3 +155,4 @@ volumes:
   redisdata:
   storage:
   models:
+  miniodata:
