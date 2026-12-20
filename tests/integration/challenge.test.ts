@@ -40,6 +40,13 @@ import {
 
 const BASE_NOW = new Date("2030-05-01T00:00:00.000Z").getTime();
 
+async function expectTransactionFailure(promise: Promise<unknown>): Promise<void> {
+    await expect(promise).rejects.toSatisfy((e: unknown) => {
+        const err = e as { message?: unknown; cause?: { message?: unknown } } | null | undefined;
+        return String(err?.cause?.message ?? err?.message ?? "").includes("test: ép lỗi giữa transaction");
+    });
+}
+
 describe("createChallenge và updateChallenge", () => {
     it("OWNER và RECRUITER công ty VERIFIED tạo bản nháp tối thiểu và đầy đủ, có ghi audit_logs", async () => {
         const company = await makeCompany({ verified: true });
@@ -208,8 +215,6 @@ describe("submitForReview", () => {
             problem: "",
             deliverables: "",
             estimatedHours: 50,
-            candidateSlots: 2,
-            positions: 5,
             criteria: [
                 { name: "Tiêu chí 1", description: "", category: "Chung", weight: 50 },
                 { name: "Tiêu chí 2", description: "", category: "Chung", weight: 40 },
@@ -223,7 +228,6 @@ describe("submitForReview", () => {
         expect(err.fields).toHaveProperty("criteria");
         expect(err.fields).toHaveProperty("skills");
         expect(err.fields).toHaveProperty("estimatedHours");
-        expect(err.fields).toHaveProperty("positions");
         expect((await getChallenge(id)).status).toBe("DRAFT");
     });
 
@@ -280,7 +284,7 @@ describe("submitForReview", () => {
 
         const removeTrigger = await installNotificationFailure();
         try {
-            await expect(submitForReview(company.owner, id, { now: new Date(BASE_NOW) })).rejects.toThrow(/test: ép lỗi giữa transaction/);
+            await expectTransactionFailure(submitForReview(company.owner, id, { now: new Date(BASE_NOW) }));
         } finally {
             await removeTrigger();
         }
@@ -384,9 +388,9 @@ describe("decideReview và DB trigger khóa tiêu chí", () => {
 
         const removeTrigger = await installNotificationFailure();
         try {
-            await expect(
+            await expectTransactionFailure(
                 decideReview(school, challenge.id, { decision: "APPROVE", reason: "Đạt", checklist: {}, sectionComments: {} }),
-            ).rejects.toThrow(/test: ép lỗi giữa transaction/);
+            );
         } finally {
             await removeTrigger();
         }

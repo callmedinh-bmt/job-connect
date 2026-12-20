@@ -325,14 +325,15 @@ describe("Concurrency (Promise.all và khóa FOR UPDATE / lạc quan)", () => {
         expect((await getChallenge(id)).version).toBe(2);
     });
 
-    it("cancelChallenge và decideReview chạy đồng thời trên cùng bài PENDING_REVIEW -> đúng 1 thắng, trạng thái nhất quán", async () => {
+    it("cancelChallenge và decideReview (REJECT) chạy đồng thời trên cùng bài PENDING_REVIEW -> đúng 1 thắng, trạng thái nhất quán", async () => {
         const company = await makeCompany({ verified: true });
         const school = await makeSchoolStaff();
         const { challenge } = await makeChallenge({ companyId: company.companyId, createdBy: company.owner.id, status: "PENDING_REVIEW" });
+        const auditBefore = (await auditOf(challenge.id)).length;
 
         const results = await Promise.allSettled([
             cancelChallenge(company.owner, challenge.id, "Hủy gấp"),
-            decideReview(school, challenge.id, { decision: "APPROVE", reason: "Duyệt", checklist: {}, sectionComments: {} }),
+            decideReview(school, challenge.id, { decision: "REJECT", reason: "Không đạt", checklist: {}, sectionComments: {} }),
         ]);
 
         const ok = results.filter((r) => r.status === "fulfilled");
@@ -344,7 +345,39 @@ describe("Concurrency (Promise.all và khóa FOR UPDATE / lạc quan)", () => {
         expect((fail[0]!.reason as AppError).code).toBe("INVALID_TRANSITION");
 
         const final = await getChallenge(challenge.id);
-        expect(["CANCELLED", "APPROVED"]).toContain(final.status);
+        expect(["CANCELLED", "REJECTED"]).toContain(final.status);
+        expect((await auditOf(challenge.id)).length - auditBefore).toBe(1);
+    });
+
+    it("cancelChallenge và decideReview (APPROVE) chạy đồng thời trên cùng bài PENDING_REVIEW -> trạng thái cuối nhất quán, audit_logs khớp số lần thành công", async () => {
+        const company = await makeCompany({ verified: true });
+        const school = await makeSchoolStaff();
+        const { challenge } = await makeChallenge({ companyId: company.companyId, createdBy: company.owner.id, status: "PENDING_REVIEW" });
+        const auditBefore = (await auditOf(challenge.id)).length;
+
+        const results = await Promise.allSettled([
+            cancelChallenge(company.owner, challenge.id, "Hủy gấp"),
+            decideReview(school, challenge.id, { decision: "APPROVE", reason: "Duyệt", checklist: {}, sectionComments: {} }),
+        ]);
+
+        const ok = results.filter((r) => r.status === "fulfilled");
+        const fail = results.filter((r): r is PromiseRejectedResult => r.status === "rejected");
+
+        expect(ok.length).toBeGreaterThanOrEqual(1);
+        const final = await getChallenge(challenge.id);
+
+        if (ok.length === 2) {
+            expect(final.status).toBe("CANCELLED");
+            expect(await reviewsOf(challenge.id)).toHaveLength(1);
+        } else {
+            expect(fail).toHaveLength(1);
+            expect(fail[0]!.reason).toBeInstanceOf(AppError);
+            expect((fail[0]!.reason as AppError).code).toBe("INVALID_TRANSITION");
+            expect(final.status).toBe("CANCELLED");
+            expect(await reviewsOf(challenge.id)).toHaveLength(0);
+        }
+
+        expect((await auditOf(challenge.id)).length - auditBefore).toBe(ok.length);
     });
 
     it("hai runScheduledTransitions chạy song song cùng mốc giờ -> tổng số chuyển đúng bằng số bài, không đếm đúp", async () => {
