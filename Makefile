@@ -19,8 +19,8 @@ help:
 
 #:  setup              Lan dau: tao .env va cai package
 #:  build              Build image Docker, khong dung cache
-#:  up                 Build lai image roi chay toan bo bang Docker, tu migrate + nap du lieu mau (web :3000, mail :8025, minio :9001)
-#:  run                Build moi roi chay
+#:  up                 Build lai image khong cache roi chay toan bo bang Docker, tu migrate + nap du lieu mau (web :3000, mail :8025, minio :9001)
+#:  run                Giong up
 #:  down               Dung container (giu du lieu)
 #:  restart            Khoi dong lai web va worker
 #:  logs               Xem log (make logs S=worker)
@@ -65,9 +65,10 @@ build: docker-check
 	$(COMPOSE) build --no-cache
 # Migration chay trong entrypoint cua web; seed chay sau khi stack san sang (idempotent, chay lai khong nhan doi du lieu).
 up: docker-check
-	$(COMPOSE) up -d --build --wait
+	$(COMPOSE) build --no-cache
+	$(COMPOSE) up -d --wait
 	$(COMPOSE) exec -T -e NODE_ENV=development worker pnpm db:seed
-run: build up
+run: up
 restart:
 	$(COMPOSE) restart web worker
 down:
