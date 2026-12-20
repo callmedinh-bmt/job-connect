@@ -3,7 +3,7 @@ import { createReadStream } from "node:fs";
 import { mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { Readable } from "node:stream";
-import { DeleteObjectCommand, GetObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { CreateBucketCommand, DeleteObjectCommand, GetObjectCommand, HeadBucketCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 export interface StoredObject {
@@ -101,7 +101,25 @@ export class S3StorageDriver implements StorageDriver {
         this.signer = signEndpoint === opts.endpoint ? this.client : new S3Client({ ...base, endpoint: signEndpoint, forcePathStyle: true });
     }
 
+    private bucketReady: Promise<void> | null = null;
+
+    /** Tạo bucket (private) nếu chưa có, chỉ chạy một lần mỗi tiến trình; lỗi thì lần ghi sau thử lại. */
+    private ensureBucket(): Promise<void> {
+        this.bucketReady ??= (async () => {
+            try {
+                await this.client.send(new HeadBucketCommand({ Bucket: this.bucket }));
+            } catch {
+                await this.client.send(new CreateBucketCommand({ Bucket: this.bucket }));
+            }
+        })().catch((err: unknown) => {
+            this.bucketReady = null;
+            throw err;
+        });
+        return this.bucketReady;
+    }
+
     async put(key: string, data: Buffer, mime: string): Promise<void> {
+        await this.ensureBucket();
         await this.client.send(new PutObjectCommand({ Bucket: this.bucket, Key: safeKey(key), Body: data, ContentType: mime }));
     }
 
