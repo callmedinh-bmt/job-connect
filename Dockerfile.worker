@@ -1,0 +1,49 @@
+# Chọn node:24-slim thay cho distroless vì worker cần shell (/bin/sh) cho entrypoint,
+# chạy `tsx` (src/worker/index.ts và `pnpm db:seed`), cùng native addon (onnxruntime-node, sharp).
+
+FROM node:24-slim AS base
+ENV PNPM_HOME="/pnpm"
+ENV PATH="$PNPM_HOME:$PATH"
+RUN corepack enable && corepack prepare pnpm@11 --activate
+
+FROM base AS deps
+WORKDIR /app
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
+
+FROM base AS model-builder
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
+COPY package.json tsconfig.json ./
+COPY src/lib/logger.ts ./src/lib/logger.ts
+COPY scripts/download-model.ts ./scripts/download-model.ts
+ENV MODEL_CACHE_DIR=/models
+RUN mkdir -p /models && pnpm exec tsx scripts/download-model.ts
+
+FROM base AS runner
+WORKDIR /app
+
+ENV NODE_ENV=production
+ENV MODEL_CACHE_DIR=/models
+ENV HF_HUB_CACHE=/models
+ENV HF_HUB_OFFLINE=1
+
+RUN groupadd --system --gid 1001 nodejs \
+    && useradd --system --uid 1001 --gid nodejs --create-home worker
+
+COPY --from=deps --chown=worker:nodejs /app/node_modules ./node_modules
+COPY --from=model-builder --chown=worker:nodejs /models /models
+COPY --chown=worker:nodejs package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json drizzle.config.ts ./
+COPY --chown=worker:nodejs src ./src
+COPY --chown=worker:nodejs scripts ./scripts
+COPY --chown=worker:nodejs drizzle ./drizzle
+COPY --chown=worker:nodejs docker/entrypoint-worker.sh ./docker/entrypoint-worker.sh
+
+RUN chmod +x /app/docker/entrypoint-worker.sh \
+    && mkdir -p /app/storage \
+    && chown -R worker:nodejs /app/storage /models
+
+USER worker
+
+ENTRYPOINT ["/app/docker/entrypoint-worker.sh"]
+CMD ["pnpm", "worker"]

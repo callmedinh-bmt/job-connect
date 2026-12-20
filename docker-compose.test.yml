@@ -1,0 +1,30 @@
+# Dịch vụ nền tối thiểu cho integration test (PostgreSQL + pgvector và Redis).
+# Không gắn volume bền để mỗi lần chạy test luôn sạch.
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: ${TEST_POSTGRES_USER:-jobconnect}
+      POSTGRES_PASSWORD: ${TEST_POSTGRES_PASSWORD:-jobconnect}
+      POSTGRES_DB: ${TEST_POSTGRES_DB:-jobconnect_test}
+      TZ: Asia/Ho_Chi_Minh
+    ports:
+      - "5432:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${TEST_POSTGRES_USER:-jobconnect} -d ${TEST_POSTGRES_DB:-jobconnect_test}"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 10

@@ -1,0 +1,14 @@
+.next
+out
+build
+node_modules
+drizzle
+pnpm-lock.yaml
+coverage
+.vitest
+storage
+models
+.cache
+playwright-report
+test-results
+docs/screenshots
