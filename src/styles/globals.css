@@ -67,3 +67,24 @@ input[type="search"]::-webkit-search-cancel-button {
 .recharts-surface path {
     outline: none;
 }
+
+/* ---- JobConnect: điểm nhấn thương hiệu (đỏ) ---- */
+::selection {
+    background-color: var(--color-brand-200);
+    color: var(--color-brand-900);
+}
+
+html {
+    caret-color: var(--color-brand-600);
+    accent-color: var(--color-brand-600);
+    scrollbar-color: var(--color-brand-300) transparent;
+}
+
+.tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+}
