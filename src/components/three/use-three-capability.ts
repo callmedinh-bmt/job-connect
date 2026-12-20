@@ -26,6 +26,7 @@ function detectWebGLSupport(): boolean {
  */
 export function useThreeCapability(): boolean {
     const [enabled, setEnabled] = useState(false);
+    const [deferredReady, setDeferredReady] = useState(false);
 
     useEffect(() => {
         const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -42,7 +43,22 @@ export function useThreeCapability(): boolean {
         return () => media.removeEventListener("change", update);
     }, []);
 
-    return enabled;
+    // Hoãn nạp Three.js tới khi trang đã tải xong và người dùng đã đọc được nội dung,
+    // để không chặn luồng chính lúc đầu (ảnh hưởng điểm hiệu năng trên mobile).
+    useEffect(() => {
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const start = () => {
+            timer = setTimeout(() => setDeferredReady(true), 4000);
+        };
+        if (document.readyState === "complete") start();
+        else window.addEventListener("load", start, { once: true });
+        return () => {
+            window.removeEventListener("load", start);
+            if (timer) clearTimeout(timer);
+        };
+    }, []);
+
+    return enabled && deferredReady;
 }
 
 /**

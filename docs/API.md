@@ -119,7 +119,7 @@ Phân trang con trỏ (cursor) trả `{ "items": [...], "nextCursor": string | n
 | Method | Path | Vai trò | Query / Body | Kết quả |
 |---|---|---|---|---|
 | GET | `/api/v1/applications` | `STUDENT` | — | Danh sách đơn ứng tuyển của sinh viên |
-| POST | `/api/v1/applications` | `STUDENT` | Body: `{ challengeId, motivation?, cvId?, consents }` | `{ id }` (`201`) |
+| POST | `/api/v1/applications` | `STUDENT` | Body: `{ challengeId, motivation?, cvId?, consents }` | `{ applicationId }` (`201`) |
 | GET | `/api/v1/applications/[id]` | `STUDENT`, `COMPANY`, `SCHOOL` | — | Chi tiết đơn + lịch sử trạng thái |
 | POST | `/api/v1/applications/[id]/withdraw` | `STUDENT` | — | `{ withdrawn: true }` |
 | GET | `/api/v1/applications/challenge/[challengeId]` | `COMPANY` | Query: `q?`, `status?`, `skillIds?`, `majorId?`, `minGpa?`, `fitMin?`, `fitMax?`, `potentialMin?`, `workScoreMin?`, `requiredMet?`, `hasEvidence?`, `hasPrevious?`, `sort?`, `cursor?`, `limit?` | `Page<ApplicantItem>` |

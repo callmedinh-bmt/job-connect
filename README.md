@@ -37,7 +37,7 @@ make down       # dừng, giữ dữ liệu
 
 Mở http://localhost:3000. Hộp thư thử: http://localhost:8025. MinIO console: http://localhost:9001.
 
-**Lưu ý `.env`:** Compose dùng `.env` ở gốc để nội suy biến (`${DATABASE_URL:-...}`). `.env.example` trỏ `localhost` (dành cho chạy dev trên máy), nên khi chạy toàn bộ bằng Docker đừng tạo `.env` từ file mẫu, hoặc xóa các biến `DATABASE_URL`, `REDIS_URL`, `SMTP_HOST`, `MAILPIT_API_URL` trong đó. Chưa kiểm chứng bằng cách chạy lại; xem mục "Còn tồn tại" trong `handoff.md`.
+**Lưu ý `.env`:** Compose dùng `.env` ở gốc để nội suy biến (`${DATABASE_URL:-...}`). `.env.example` trỏ `localhost` (dành cho chạy dev trên máy), nên khi chạy toàn bộ bằng Docker đừng tạo `.env` từ file mẫu, hoặc xóa các biến `DATABASE_URL`, `REDIS_URL`, `SMTP_HOST`, `MAILPIT_API_URL` trong đó (đã kiểm chứng khi chạy stack ở cổng 3100 với các biến này ghi đè qua môi trường).
 
 ### Dữ liệu mẫu (seed)
 
@@ -89,7 +89,7 @@ Tải model embedding về `MODEL_CACHE_DIR` (cần khi chạy worker trên máy
 | `make check` | lint + typecheck + test |
 | `pnpm build` | Build production |
 | `make calibrate` | Hiệu chỉnh ngưỡng cosine AI (xem `docs/RUNBOOK.md`) |
-| `make load-test K6_SCRIPT=<file>` | k6 trong Docker, đọc script từ `tests/load/` (thư mục này chưa có, chưa có script k6) |
+| `make load-test K6_SCRIPT=<file>` | k6 trong Docker, đọc script từ `tests/load/` (thư mục này chưa có script k6) |
 
 CI (`.github/workflows/ci.yml`): lint, typecheck, unit test, build.
 
@@ -122,12 +122,12 @@ docker/             entrypoint web và worker
 
 | Mục | Trạng thái |
 |---|---|
-| `docker compose up` chạy đủ dịch vụ, tự migrate | Cấu hình đã có; chưa chạy lại build đầy đủ `docker compose build --no-cache` sau thay đổi gần nhất |
-| lint, typecheck, test, build | Unit 257 test đạt. Integration 175 test đạt (với `DATABASE_URL` trỏ `jobconnect_test`). Chưa ghi nhận kết quả `pnpm build` và CI sau lần cuối |
-| E2E | Smoke (các route và trang chi tiết) đạt; chưa có kịch bản luồng đầy đủ 3 vai trò, kịch bản sửa bài toán và phúc tra |
+| `docker compose up` chạy đủ dịch vụ, tự migrate | Đạt: `docker compose build --no-cache web worker` thành công, `web` tự migrate và `/api/health` trả 200 |
+| lint, typecheck, test, build | Đạt: lint 0 lỗi (4 cảnh báo), typecheck sạch, unit 257, integration 175 (`DATABASE_URL` trỏ `jobconnect_test`), `next build` trong Docker thành công. CI GitHub Actions chưa chạy trên remote |
+| E2E | Đạt: smoke (route, trang chi tiết) và 3 kịch bản luồng (`flow-full`, `flow-school-changes`, `flow-appeal`). Chạy từng file một: giới hạn đăng nhập 30 lần/phút có thể làm test liền nhau fail |
 | Đăng nhập 3 tài khoản demo, mở mọi mục menu không lỗi | Đã kiểm bằng E2E smoke |
-| Luồng thật tạo → duyệt → ứng tuyển → lọc → nộp → chấm → xếp hạng → công bố | Integration test đã phủ; chưa có E2E trình duyệt đầy đủ |
+| Luồng thật tạo → duyệt → ứng tuyển → lọc → nộp → chấm → xếp hạng → công bố | Đạt ở integration và E2E (`tests/e2e/flow-full.spec.ts`) |
 | AI: % phù hợp kèm giải thích, lọc điểm tiềm năng, tắt AI vẫn chạy | Đã triển khai; ngưỡng cosine đang dùng giá trị mặc định, chưa chạy `make calibrate` |
-| Test k6, Lighthouse (Performance ≥ 80 mobile, Accessibility ≥ 95) | Chưa chạy |
-| Ảnh chụp trang chủ và dashboard 375/1280 px | Có `tests/e2e/screenshots.spec.ts`; chưa có kết luận rà soát trong repo |
+| Test k6, Lighthouse (Performance ≥ 80 mobile, Accessibility ≥ 95) | Lighthouse trang chủ production (mobile): Performance 83, Accessibility 100. k6: chưa viết và chưa chạy |
+| Ảnh chụp trang chủ và dashboard 375/1280 px | `tests/e2e/screenshots.spec.ts` ghi vào `.screens/`; đã xem lại 1280 px của trang chủ, đăng nhập và 3 dashboard, 375 px của trang chủ |
 | Tài liệu | Đủ file theo danh sách |

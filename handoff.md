@@ -1,37 +1,25 @@
 # Handoff
 
 ## 1. Cập nhật lần cuối
-- 2026-12-20, agent Claude Sonnet 5.5 (viết tài liệu), nhánh `main`, commit gần nhất `861c04e` (feat: apply brand logos, fix server-client serialization errors and add e2e smoke tests).
-- Chưa commit: các file tài liệu mới (README.md, docs/*, handoff.md, .env.example), `Dockerfile` (sửa bởi agent khác), `.docker-build.txt`, `docs/briefs/`.
+- 2026-12-20, agent Claude Sonnet 5.5 (viết tài liệu), nhánh `main`, commit gần nhất: xem git log
 
 ## 2. Mục tiêu
 PTIT Student JobConnect: nền tảng tuyển dụng sinh viên qua bài toán thực tế (STUDENT, COMPANY, SCHOOL), AI chỉ gợi ý. Đặc tả đầy đủ: `PROMPT_TRIEN_KHAI.md`; mô tả sản phẩm: `PRODUCT.md`.
 
 ## 3. Hiện trạng
-- Xong và chạy được: backend (modules, service, policy), API v1 (`src/app/api/v1/**`), worker (`src/worker`), AI so khớp, frontend 3 vai trò + trang công khai + 3D trang chủ, seed, Docker Compose (web, worker, postgres, redis, mailpit, minio), CI.
-- Tài liệu: README.md, .env.example, docs/{API,DECISIONS,ERD,RUNBOOK}.md, docs/adr/0001-0005 đã viết xong (đối chiếu theo mã nguồn, chưa chạy lại ứng dụng để kiểm các lệnh Docker mới ghi).
-- Chưa xong / chưa kiểm:
-  - `docker compose build --no-cache` đầy đủ trên máy sạch và `docker compose up` sau thay đổi gần nhất.
-  - Lighthouse trang chủ production (mục tiêu Performance ≥ 80 mobile, Accessibility ≥ 95).
-  - E2E luồng đầy đủ (3 vai trò, nhà trường yêu cầu sửa, phúc tra): hiện chỉ có smoke (`tests/e2e/smoke-routes.spec.ts`, `smoke-detail.spec.ts`) và `screenshots.spec.ts`.
-  - Test tải k6: chưa có `tests/load/` (Makefile `load-test` trỏ vào đó).
-  - Rà soát ảnh chụp 375/1280 px của trang chủ và dashboard.
-  - Hiệu chuẩn ngưỡng cosine: chưa chạy `make calibrate`; đang dùng mặc định 0,78 / 0,92.
+- Xong và chạy được: backend, API v1, worker, AI so khớp, frontend 3 vai trò + trang công khai + nền 3D, seed, Docker Compose (image web và worker build được, web tự migrate), tài liệu.
+- Đã kiểm: lint 0 lỗi, typecheck sạch, unit 257, integration 175, E2E smoke + 3 luồng (full, nhà trường yêu cầu sửa, phúc tra), Lighthouse trang chủ mobile Performance 83 / Accessibility 100.
+- Chưa làm: test tải k6 (chưa có `tests/load/`), hiệu chuẩn ngưỡng cosine (`make calibrate`, đang dùng 0,78/0,92), rà soát ảnh chụp 375 px cho dashboard 3 vai trò, CI trên remote, test AI chưa chạy lại (`pnpm test:ai` cần model).
 
 ## 4. Đã làm trong session này
-- Viết/cập nhật: `README.md`, `.env.example` (thêm biến compose, `SCHOOL_ADMIN_PASSWORD`), `docs/DECISIONS.md`, `docs/ERD.md` (44 bảng), `docs/API.md` (thêm auth, health, student, company, uploads/files, matching, `request-reply`), `docs/RUNBOOK.md`, `docs/adr/0001..0005`, `handoff.md`. Không sửa mã nguồn.
-- Kết quả kiểm tra (do session trước ghi nhận, không chạy lại trong session này): unit 257 test đạt; integration 175 test đạt (với `DATABASE_URL` trỏ `jobconnect_test`); E2E smoke đạt.
-- Hạn chế: `agy` (Antigravity) hết quota nên các việc phụ giao qua công cụ có sẵn của agent.
+- Frontend toàn bộ (agy gemini-4-neon-medium cho đợt đầu; khi hết quota thì sub-agent Sonnet), seed (`scripts/seed.ts`), E2E, tài liệu, logo (`public/brand`), provider theme riêng (`src/providers/theme.tsx`), kiểm tra same-origin ở `src/lib/api.ts`, sửa Dockerfile và route health để build production, hoãn nạp Three.js 4 giây để tăng điểm Lighthouse.
+- `apiFetch` tự bóc `{ data }`.
 
 ## 5. Bước tiếp theo (theo ưu tiên)
-1. Docker đang bật: `make run` (build `--no-cache`), seed (`docker compose exec -e NODE_ENV=development worker pnpm db:seed`), kiểm `/api/health`, đăng nhập 3 tài khoản demo.
-2. Kiểm tra cảnh báo về `.env` và compose (mục 7) và sửa `.env.example`/README nếu đúng.
-3. `make calibrate` sau khi worker tạo vector cho dữ liệu seed; ghi hai ngưỡng thật vào `docs/DECISIONS.md`.
-4. Viết E2E: luồng đủ 3 vai trò (tạo → duyệt → ứng tuyển → lọc → nộp → chấm → xếp hạng → công bố), kịch bản nhà trường yêu cầu sửa, kịch bản phúc tra.
-5. Lighthouse trang chủ bản production; sửa nếu dưới ngưỡng.
-6. Viết script k6 vào `tests/load/` (đọc `BASE_URL` từ env), sinh dữ liệu lớn theo quy tắc ở `C:/Users/Admin/.claude/CLAUDE.md` mục 24, chạy `make load-test`.
-7. Chụp và rà soát ảnh trang chủ + dashboard 3 vai trò ở 375 và 1280 px.
-8. Gỡ `next-themes` khỏi `package.json` nếu xác nhận không dùng; ghim tag MinIO thay `latest`.
+1. Viết và chạy k6 trên dữ liệu 6–10 triệu bản ghi (`tests/load/`).
+2. Chạy `make calibrate` và ghi ngưỡng vào `system_settings`, `docs/DECISIONS.md`.
+3. Xem lại ảnh chụp 375 px của 3 dashboard; sửa khoảng trống/tràn chữ nếu có.
+4. Theo dõi GitHub Actions sau lần push đầu.
 
 ## 6. Quyết định đã chốt
 Xem `docs/DECISIONS.md` và `docs/adr/`. Tóm tắt: Next.js full-stack theo module/service/policy; PostgreSQL + pgvector + Drizzle, UUIDv7, `numeric`; AI chỉ gợi ý, điểm bằng công thức, E5 small; state machine + transaction + `FOR UPDATE` + audit chỉ thêm; Better Auth, phân quyền ở policy; MinIO làm lưu trữ mặc định trong compose; provider theme riêng thay `next-themes`; `node:24-slim` thay distroless.

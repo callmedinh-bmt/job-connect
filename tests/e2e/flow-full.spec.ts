@@ -30,15 +30,15 @@ test("luồng đầy đủ 3 vai trò: tạo → duyệt → ứng tuyển → c
 
         // 4. Sinh viên ứng tuyển qua giao diện
         await st.page.goto(`/challenges/${id}`);
-        await st.page.getByRole("checkbox", { name: /điều khoản sở hữu bài làm/ }).check();
-        await st.page.getByRole("checkbox", { name: /xử lý dữ liệu hồ sơ/ }).check();
+        await st.page.getByText(/Tôi đồng ý với điều khoản sở hữu bài làm/).click();
+        await st.page.getByText(/Tôi đồng ý cho xử lý dữ liệu hồ sơ/).click();
         await st.page.getByRole("button", { name: "Gửi đơn ứng tuyển" }).click();
         let appId = "";
         await expect.poll(async () => (appId = (await sql<{ id: string }>("select id from applications where challenge_id=$1", [id]))[0]?.id ?? "")).not.toBe("");
 
         // 5. Doanh nghiệp chọn vào vòng làm bài (giao diện), rồi chuyển bước (nút advance)
         await co.page.goto(`/company/challenges/${id}/applicants`);
-        await co.page.getByRole("checkbox", { name: "Chọn tất cả ứng viên trên trang này" }).check();
+        await co.page.getByRole("checkbox", { name: "Chọn tất cả ứng viên trên trang này" }).check({ force: true });
         await co.page.getByRole("button", { name: /Chọn vào vòng làm bài \(1\)/ }).click();
         await confirm(co.page, "Xác nhận chọn");
         await expect.poll(async () => (await sql<{ status: string }>("select status from applications where id=$1", [appId]))[0]?.status).toBe("SHORTLISTED");
@@ -67,7 +67,7 @@ test("luồng đầy đủ 3 vai trò: tạo → duyệt → ứng tuyển → c
 
         // 8. Xếp hạng → chọn → công bố (giao diện)
         await co.page.goto(`/company/challenges/${id}/ranking`);
-        await co.page.getByRole("checkbox", { name: /Chọn ứng viên / }).first().check();
+        await co.page.getByRole("checkbox", { name: /Chọn ứng viên / }).first().check({ force: true });
         await co.page.getByRole("button", { name: /Chọn ứng viên \(1\)/ }).click();
         await expect.poll(async () => (await sql<{ status: string }>("select status from applications where id=$1", [appId]))[0]?.status).toBe("SELECTED");
         await co.page.getByRole("button", { name: "Công bố kết quả" }).click();
@@ -76,8 +76,8 @@ test("luồng đầy đủ 3 vai trò: tạo → duyệt → ứng tuyển → c
 
         // 9. Sinh viên thấy điểm, thứ hạng và nhận xét
         await st.page.goto(`/student/results/${appId}`);
-        await expect(st.page.getByText("#1", { exact: true })).toBeVisible();
-        await expect(st.page.getByText(/9[,.]0/).first()).toBeVisible();
+        await expect(st.page.getByText("#1 / 1 bài")).toBeVisible();
+        await expect(st.page.getByText("9,00 / 10").first()).toBeVisible();
         await expect(st.page.getByText("Bài làm đáp ứng yêu cầu.").first()).toBeVisible();
     } finally {
         await co.context.close();

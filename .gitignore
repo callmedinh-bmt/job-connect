@@ -51,3 +51,5 @@ next-env.d.ts
 .vitest/
 /.screens
 /.pw-out.txt
+/.lh.json
+/.docker-build*.txt

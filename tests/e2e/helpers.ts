@@ -51,6 +51,8 @@ export async function api(page: Page, method: "GET" | "POST" | "PUT" | "PATCH", 
         headers: { "content-type": "application/json" },
         data: body === undefined ? undefined : JSON.stringify(body),
     });
+    // Dữ liệu trả về khác nhau theo từng route nên để any ở lớp hỗ trợ test.
+    /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
     const json = (await res.json().catch(() => ({}))) as { data?: any; error?: { code: string; message: string; fields?: Record<string, string> } };
     return { status: res.status(), data: json.data, error: json.error };
 }
