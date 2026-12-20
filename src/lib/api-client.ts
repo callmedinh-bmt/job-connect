@@ -63,5 +63,7 @@ export async function apiFetch<T = unknown>(path: string, init: ApiRequestInit =
     }
     if (!res.ok) throw await parseError(res);
     if (res.status === 204) return undefined as T;
-    return (await res.json()) as T;
+    // Route Handler bọc kết quả trong { data }; bóc ra để component dùng trực tiếp.
+    const json = (await res.json()) as { data?: T } | T;
+    return (json && typeof json === "object" && "data" in json ? (json as { data: T }).data : json) as T;
 }
