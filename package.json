@@ -13,11 +13,11 @@
     "test:ai": "vitest run --config vitest.ai.config.ts",
     "test:e2e": "playwright test",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "tsx scripts/migrate.ts",
-    "db:seed": "tsx scripts/seed.ts",
-    "worker": "tsx src/worker/index.ts",
-    "create-school-admin": "tsx scripts/create-school-admin.ts",
-    "match:calibrate": "tsx scripts/calibrate-matching.ts"
+    "db:migrate": "tsx --env-file-if-exists=.env scripts/migrate.ts",
+    "db:seed": "tsx --env-file-if-exists=.env scripts/seed.ts",
+    "worker": "tsx --env-file-if-exists=.env src/worker/index.ts",
+    "create-school-admin": "tsx --env-file-if-exists=.env scripts/create-school-admin.ts",
+    "match:calibrate": "tsx --env-file-if-exists=.env scripts/calibrate-matching.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1194.0",

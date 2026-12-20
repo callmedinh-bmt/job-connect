@@ -82,3 +82,95 @@ Phân trang con trỏ (cursor) trả `{ "items": [...], "nextCursor": string | n
 | POST | `/api/v1/school/ai/versions` | `SCHOOL` | Body: `{ weights: { required, content, preferred, conditions }, reason }` | `{ id, version, weights }` (`201`) |
 | PATCH | `/api/v1/school/ai/enabled` | `SCHOOL` | Body: `{ enabled: boolean }` | `{ enabled: boolean }` |
 | GET | `/api/v1/school/queue` | `SCHOOL` | — | `{ counts, failed }` (tối đa 50 job hỏng, ẩn dữ liệu nhạy cảm) |
+
+---
+
+## Xuất Excel (`/api/v1/exports`)
+
+| Method | Path | Vai trò | Query / Body | Kết quả |
+|---|---|---|---|---|
+| POST | `/api/v1/exports` | `COMPANY`, `SCHOOL` | Body: `{ kind: "applicants" \| "ranking" \| "students" \| "companies" \| "audit" \| "report-term", params?: Record<string, unknown> }` | `{ id }` (`201`) |
+| GET | `/api/v1/exports/[id]` | `COMPANY`, `SCHOOL` (chỉ chủ job) | — | `{ id, kind, status, downloadUrl?, error?, createdAt, updatedAt }` |
+
+---
+
+## Bài toán (`/api/v1/challenges`)
+
+| Method | Path | Vai trò | Query / Body | Kết quả |
+|---|---|---|---|---|
+| GET | `/api/v1/challenges` | Công khai (`public: true`, rate-limit) | Query: `q?`, `field?`, `skillIds?`, `workMode?`, `location?`, `benefitMin?`, `deadlineBefore?`, `maxHours?`, `minFit?`, `sort?`, `cursor?`, `limit?` | `Page<ChallengeCard>` (thêm `fitScore`, `bookmarked` nếu SV đã đăng nhập) |
+| POST | `/api/v1/challenges` | `COMPANY` (`OWNER`, `RECRUITER`) | Body: `ChallengeDraftInput` | `{ id }` (`201`) |
+| GET | `/api/v1/challenges/company` | `COMPANY` | Query: `status?`, `q?`, `cursor?`, `limit?` | `Page<CompanyChallengeSummary>` |
+| GET | `/api/v1/challenges/[id]` | Công khai (`public: true`, rate-limit) | — | Chi tiết bài toán + kỹ năng + tiêu chí + hỏi đáp + số đơn |
+| PATCH | `/api/v1/challenges/[id]` | `COMPANY` (`OWNER`, `RECRUITER`) | Body: `ChallengeDraftInput` | `{ updated: true }` |
+| POST | `/api/v1/challenges/[id]/submit-review` | `COMPANY` (`OWNER`, `RECRUITER`) | — | `{ submitted: true }` |
+| POST | `/api/v1/challenges/[id]/cancel` | `COMPANY` (`OWNER`, `RECRUITER`) | Body: `{ reason }` | `{ cancelled: true }` |
+| POST | `/api/v1/challenges/[id]/clone` | `COMPANY` (`OWNER`, `RECRUITER`) | — | `{ id }` (`201`) |
+| POST | `/api/v1/challenges/[id]/advance` | `COMPANY` (`OWNER`, `RECRUITER`) | Body: `{ to: ChallengeStatus }` | `{ status }` |
+| POST | `/api/v1/challenges/[id]/review` | `SCHOOL` | Body: `{ decision, reason, checklist?, sectionComments? }` | `{ decision }` |
+| GET | `/api/v1/challenges/[id]/questions` | Công khai (`public: true`, rate-limit) | — | Danh sách câu hỏi & trả lời |
+| POST | `/api/v1/challenges/[id]/questions` | Đã đăng nhập | Body: `{ question }` | `{ id }` (`201`) |
+| POST | `/api/v1/challenges/[id]/questions/[questionId]/answer` | `COMPANY` (`OWNER`, `RECRUITER`) | Body: `{ answer }` | `{ answered: true }` |
+| POST | `/api/v1/challenges/[id]/bookmark` | Đã đăng nhập | — | `{ bookmarked: boolean }` |
+
+## Đơn ứng tuyển & Bài nộp (`/api/v1/applications`, `/api/v1/submissions`)
+
+| Method | Path | Vai trò | Query / Body | Kết quả |
+|---|---|---|---|---|
+| GET | `/api/v1/applications` | `STUDENT` | — | Danh sách đơn ứng tuyển của sinh viên |
+| POST | `/api/v1/applications` | `STUDENT` | Body: `{ challengeId, motivation?, cvId?, consents }` | `{ id }` (`201`) |
+| GET | `/api/v1/applications/[id]` | `STUDENT`, `COMPANY`, `SCHOOL` | — | Chi tiết đơn + lịch sử trạng thái |
+| POST | `/api/v1/applications/[id]/withdraw` | `STUDENT` | — | `{ withdrawn: true }` |
+| GET | `/api/v1/applications/challenge/[challengeId]` | `COMPANY` | Query: `q?`, `status?`, `skillIds?`, `majorId?`, `minGpa?`, `fitMin?`, `fitMax?`, `potentialMin?`, `workScoreMin?`, `requiredMet?`, `hasEvidence?`, `hasPrevious?`, `sort?`, `cursor?`, `limit?` | `Page<ApplicantItem>` |
+| POST | `/api/v1/applications/challenge/[challengeId]/shortlist` | `COMPANY` (`OWNER`, `RECRUITER`) | Body: `{ applicationIds: string[] }` | `{ shortlisted: number, slotsLeft: number }` |
+| POST | `/api/v1/applications/challenge/[challengeId]/reject` | `COMPANY` (`OWNER`, `RECRUITER`) | Body: `{ applicationIds: string[], reason }` | `{ rejected: number }` |
+| POST | `/api/v1/submissions/[applicationId]` | `STUDENT` | Body: `SubmissionInput` | `{ version: number }` (`201`) |
+| GET | `/api/v1/submissions/[applicationId]/versions` | `STUDENT`, `COMPANY`, `SCHOOL` | — | Danh sách các phiên bản bài nộp |
+
+## Chấm bài, Xếp hạng & Phúc tra (`/api/v1/grading`)
+
+| Method | Path | Vai trò | Query / Body | Kết quả |
+|---|---|---|---|---|
+| POST | `/api/v1/grading/challenges/[challengeId]/assign` | `COMPANY` (`OWNER`, `RECRUITER`) | Body: `{ graderIds: string[] }` | `{ assigned: number }` |
+| PUT | `/api/v1/grading/applications/[applicationId]/scores` | `COMPANY` (người chấm được phân công) | Body: `{ entries: [{ criterionId, score, comment? }] }` | `{ saved: true }` |
+| POST | `/api/v1/grading/applications/[applicationId]/finish` | `COMPANY` (người chấm được phân công) | — | `{ finished: true }` |
+| GET | `/api/v1/grading/challenges/[challengeId]/ranking` | `COMPANY`, `SCHOOL` | — | Bảng xếp hạng + điểm từng tiêu chí + cảnh báo lệch điểm |
+| POST | `/api/v1/grading/challenges/[challengeId]/select` | `COMPANY` (`OWNER`, `RECRUITER`) | Body: `{ applicationIds: string[] }` | `{ selected: number }` |
+| POST | `/api/v1/grading/challenges/[challengeId]/publish` | `COMPANY` (`OWNER`, `RECRUITER`) | Body: `{ feedback?: Record<applicationId, string> }` | `{ published: number }` |
+| GET | `/api/v1/grading/applications/[applicationId]/result` | `STUDENT` | — | Kết quả chi tiết, thứ hạng và phân bố điểm ẩn danh |
+| POST | `/api/v1/grading/applications/[applicationId]/appeals` | `STUDENT` | Body: `{ reason }` | `{ id }` (`201`) |
+| POST | `/api/v1/grading/appeals/[appealId]/reply` | `COMPANY` (`OWNER`, `RECRUITER`) | Body: `{ reply }` | `{ replied: true }` |
+| POST | `/api/v1/grading/appeals/[appealId]/resolve` | `SCHOOL` | Body: `{ decision: "UPHELD" \| "ADJUSTED", resolution }` | `{ resolved: true }` |
+
+## Phỏng vấn (`/api/v1/interviews`)
+
+| Method | Path | Vai trò | Query / Body | Kết quả |
+|---|---|---|---|---|
+| GET | `/api/v1/interviews` | `STUDENT`, `COMPANY` | Query: `challengeId?`, `status?`, `upcomingOnly?` (mặc định `true`) | Danh sách lịch phỏng vấn |
+| POST | `/api/v1/interviews` | `COMPANY` (`OWNER`, `RECRUITER`) | Body: `{ applicationId, scheduledAt, durationMinutes?, location }` | `InterviewSummary` (`201`) |
+| POST | `/api/v1/interviews/[id]/respond` | `STUDENT` | Body: `{ action: "CONFIRM" \| "REQUEST_RESCHEDULE", note? }` | `{ id, status, studentNote }` |
+| PATCH | `/api/v1/interviews/[id]/reschedule` | `COMPANY` (`OWNER`, `RECRUITER`) | Body: `{ scheduledAt, durationMinutes?, location? }` | `InterviewSummary` |
+| POST | `/api/v1/interviews/[id]/cancel` | `COMPANY` (`OWNER`, `RECRUITER`) | Body: `{ reason? }` | `{ id, status: "CANCELLED" }` |
+| POST | `/api/v1/interviews/[id]/done` | `COMPANY` (`OWNER`, `RECRUITER`) | — | `{ id, status: "DONE" }` |
+
+## Bài đã lưu & Thông báo (`/api/v1/bookmarks`, `/api/v1/notifications`)
+
+| Method | Path | Vai trò | Query / Body | Kết quả |
+|---|---|---|---|---|
+| GET | `/api/v1/bookmarks` | Đã đăng nhập | Query: `cursor?`, `limit?` | `Page<BookmarkedChallenge>` |
+| POST | `/api/v1/bookmarks/[challengeId]` | Đã đăng nhập | — | `{ bookmarked: boolean }` |
+| GET | `/api/v1/notifications` | Đã đăng nhập | Query: `cursor?`, `limit?`, `unreadOnly?` | `Page<NotificationItem> & { unreadCount }` |
+| POST | `/api/v1/notifications/[id]/read` | Đã đăng nhập | — | `{ read: true }` |
+| POST | `/api/v1/notifications/read-all` | Đã đăng nhập | — | `{ updated: number }` |
+| GET | `/api/v1/notifications/preferences` | Đã đăng nhập | — | Danh sách cấu hình kênh nhận thông báo |
+| PUT | `/api/v1/notifications/preferences` | Đã đăng nhập | Body: `{ type, email, inApp }` | `{ updated: true }` |
+
+## Bảng điều khiển & Báo cáo (`/api/v1/dashboards`, `/api/v1/reports`)
+
+| Method | Path | Vai trò | Query / Body | Kết quả |
+|---|---|---|---|---|
+| GET | `/api/v1/dashboards/student` | `STUDENT` | — | Tiến độ hồ sơ, đơn theo trạng thái, hạn nộp gần nhất, 5 bài phù hợp, kỹ năng thiếu, điểm TB theo nhóm tiêu chí, lịch PV, hoạt động gần đây |
+| GET | `/api/v1/dashboards/company` | `COMPANY` | — | Phễu ứng tuyển (kèm kỳ trước 30 ngày), đơn theo ngày 30 ngày, bài chờ chấm, hạn công bố kết quả, so sánh giữa các bài, việc cần xử lý |
+| GET | `/api/v1/dashboards/school` | `SCHOOL` | — | Hàng chờ duyệt kèm thời gian chờ, SV theo khoa, tỷ lệ tuyển (kèm kỳ trước 30 ngày), DN trễ kết quả, xu hướng 6 tháng, kỹ năng được cần nhiều |
+| GET | `/api/v1/reports/company` | `COMPANY` | Query: `from?`, `to?`, `companyId?` | Thời gian tuyển, tỷ lệ qua từng vòng, phân bố điểm |
+| GET | `/api/v1/reports/school` | `SCHOOL` | Query: `term?`, `facultyId?`, `majorId?`, `companyId?` | Tổng quan + theo khoa, ngành, doanh nghiệp + phân bố điểm |

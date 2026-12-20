@@ -7,7 +7,8 @@ import { APPLICATION_STATUS, type ApplicationStatus } from "../common/enums";
 import { AppError } from "../common/errors";
 import type { Clock } from "../common/types";
 import { listInterviewsForStudent } from "../interview/service";
-import { recommendChallengesForStudent, type RecommendationItem } from "../matching/service";
+import { recommendChallengesForStudent } from "../matching/service";
+import type { RecommendationItem } from "../matching/queries";
 import { computeCompletenessBreakdown } from "../student/completeness";
 
 const log = moduleLogger("report.dashboards");
@@ -116,7 +117,8 @@ async function loadStudentScoresByCategory(studentId: string) {
 
 async function loadStudentRecommendationsSafe(actor: Actor): Promise<RecommendationItem[]> {
     try {
-        return await recommendChallengesForStudent(actor, 5);
+        const res = await recommendChallengesForStudent(actor, 5);
+        return res.items;
     } catch (e) {
         log.warn({ userId: actor.id, err: (e as Error).message }, "recommendChallengesForStudent failed, returning empty list");
         return [];

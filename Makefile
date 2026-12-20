@@ -108,7 +108,7 @@ school-admin:
 	pnpm create-school-admin --email "$(EMAIL)" --name "$(NAME)"
 model: export MODEL_DOWNLOAD := 1
 model:
-	pnpm dlx tsx scripts/download-model.ts
+	pnpm exec tsx --env-file-if-exists=.env scripts/download-model.ts
 calibrate:
 	pnpm match:calibrate
 
