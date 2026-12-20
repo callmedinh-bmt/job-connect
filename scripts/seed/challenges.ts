@@ -107,6 +107,13 @@ const OPEN_COMPOSITION: Record<number, ApplicationStatus[]> = {
 const DEMO_PINS: Record<number, ApplicationStatus> = {
     0: "INTERVIEW", 1: "SUBMITTED", 2: "APPLIED", 3: "REJECTED", 4: "SHORTLISTED", 5: "APPLIED", 11: "NOT_SELECTED", 12: "FORFEITED", 15: "WITHDRAWN", 17: "SUBMITTED",
 };
+/** Bài toán bổ sung (không có trong bảng cố định ở trên) dùng giá trị suy ra từ chỉ số để dữ liệu vẫn ổn định giữa các lần chạy. */
+const closedPubDays = (idx: number) => CLOSED_PUB_DAYS[idx] ?? 5 + ((idx * 9) % 150);
+const closedGraded = (idx: number) => CLOSED_GRADED[idx] ?? 12 + (idx % 5);
+const gradingSplit = (idx: number) => GRADING_SPLIT[idx] ?? { graded: 4, pending: 5 };
+const openComposition = (idx: number): ApplicationStatus[] =>
+    OPEN_COMPOSITION[idx] ?? [...Array.from({ length: 5 + (idx % 3) }, () => "APPLIED" as const), ...(idx % 2 ? (["REJECTED"] as const) : []), "WITHDRAWN"];
+const APPEAL_CYCLE = ["OPEN", "COMPANY_REPLIED", "RESOLVED_UPHELD", "RESOLVED_ADJUSTED"] as const;
 const INTERVIEW_CYCLE = ["CONFIRMED", "PROPOSED", "RESCHEDULE_REQUESTED", "CONFIRMED", "PROPOSED", "RESCHEDULE_REQUESTED"] as const;
 const APPEAL_STATUS_BY_CHALLENGE: Record<number, "OPEN" | "COMPANY_REPLIED" | "RESOLVED_UPHELD" | "RESOLVED_ADJUSTED"> = {
     0: "RESOLVED_UPHELD", 11: "OPEN", 12: "COMPANY_REPLIED", 13: "RESOLVED_ADJUSTED", 22: "RESOLVED_UPHELD", 28: "OPEN",
@@ -116,17 +123,17 @@ function composition(idx: number, def: ChallengeDef): ApplicationStatus[] {
     const rep = (s: ApplicationStatus, n: number) => Array.from({ length: n }, () => s);
     switch (def.status) {
         case "CLOSED": {
-            const g = CLOSED_GRADED[idx]!;
+            const g = closedGraded(idx);
             const pos = (idx % 3) + 1;
             return [...rep("SELECTED", pos), "INTERVIEW", "GRADED", ...rep("NOT_SELECTED", g - pos - 2), "FORFEITED", "REJECTED", "REJECTED", "WITHDRAWN"];
         }
         case "GRADING": {
-            const s = GRADING_SPLIT[idx]!;
+            const s = gradingSplit(idx);
             return [...rep("GRADED", s.graded), ...rep("SUBMITTED", s.pending), "FORFEITED", "REJECTED"];
         }
         case "IN_PROGRESS": return [...rep("SHORTLISTED", 5), ...rep("SUBMITTED", 3), ...rep("REJECTED", 3), "WITHDRAWN"];
         case "SCREENING": return [...rep("SHORTLISTED", 3), ...rep("APPLIED", 5), ...rep("REJECTED", 2), "WITHDRAWN"];
-        case "OPEN": return OPEN_COMPOSITION[idx] ?? [];
+        case "OPEN": return openComposition(idx);
         default: return [];
     }
 }
@@ -152,6 +159,7 @@ export function buildWorld(now: Date, people: People, retentionDays: number): Wo
     const eligible = people.students.filter((s) => s.eligible && s.idx !== 0);
     const staffIds = people.staff.map((s) => s.id);
     let closedOrder = 0;
+    let appealSeq = 0;
     const appealCandidates: AppSeed[] = [];
 
     for (const [idx, def] of CHALLENGES.entries()) {
@@ -164,7 +172,7 @@ export function buildWorld(now: Date, people: People, retentionDays: number): Wo
         let O: Date | null = null;
         let P: Date | null = null;
         switch (status) {
-            case "CLOSED": { P = add(now, -CLOSED_PUB_DAYS[idx]!); O = add(P, -rand.int(6, 12) - 31); break; }
+            case "CLOSED": { P = add(now, -closedPubDays(idx)); O = add(P, -rand.int(6, 12) - 31); break; }
             case "GRADING": O = add(now, idx === 25 ? -51 : -rand.int(2, 6) - 31); break;
             case "IN_PROGRESS": O = add(now, -rand.int(2, 5) - 17); break;
             case "SCREENING": O = new Date(nowMs - 36 * HOUR - 14 * DAY); break;
@@ -494,9 +502,10 @@ export function buildWorld(now: Date, people: People, retentionDays: number): Wo
                 rows.interviews.push({ id: detId("interview:" + cancelled.id, at), applicationId: cancelled.id, scheduledAt: at, durationMinutes: 30, location: "Trực tuyến qua Google Meet", status: "CANCELLED", studentNote: "Em báo bận vì lịch thi.", createdAt: add(at, -1), updatedAt: at });
                 audit({ actor: cancelled.student.userId, action: "interview.cancel", entityType: "application", entityId: cancelled.id, at });
             }
-            const candidate = appealCandidates.find((a) => a.ch.idx === idx);
-            const appealStatus = APPEAL_STATUS_BY_CHALLENGE[idx];
-            if (candidate && appealStatus) {
+            // 2-3 phúc tra mỗi bài CLOSED; ứng viên đầu tiên của các bài gốc giữ trạng thái cố định cho tài khoản demo.
+            const candidates = appealCandidates.filter((a) => a.ch.idx === idx).slice(0, 2 + (idx % 2));
+            for (const [ci, candidate] of candidates.entries()) {
+                const appealStatus = (ci === 0 ? APPEAL_STATUS_BY_CHALLENGE[idx] : undefined) ?? APPEAL_CYCLE[appealSeq++ % APPEAL_CYCLE.length]!;
                 const createdAtA = before(add(P!, 1));
                 const replied = appealStatus !== "OPEN";
                 const resolved = appealStatus.startsWith("RESOLVED");

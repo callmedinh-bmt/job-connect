@@ -38,6 +38,12 @@ export const SKILLS: { name: string; category: string }[] = [
     ...["An toàn ứng dụng web", "Mạng máy tính"].map((name) => ({ name, category: "Bảo mật và mạng" })),
     ...["Figma", "UI/UX"].map((name) => ({ name, category: "Thiết kế" })),
     ...["Phân tích nghiệp vụ", "Quản lý dự án", "Viết tài liệu kỹ thuật"].map((name) => ({ name, category: "Kỹ năng mềm" })),
+    ...["Rust", "PHP", "Kotlin", "Swift", "Dart"].map((name) => ({ name, category: "Ngôn ngữ lập trình" })),
+    ...["Angular", "Svelte"].map((name) => ({ name, category: "Frontend" })),
+    ...["Django", "Flask", "Laravel", "NestJS"].map((name) => ({ name, category: "Backend" })),
+    ...["MySQL", "Elasticsearch", "Kafka", "Tableau"].map((name) => ({ name, category: "Dữ liệu" })),
+    ...["TensorFlow", "PyTorch"].map((name) => ({ name, category: "Trí tuệ nhân tạo" })),
+    ...["Terraform", "Jenkins"].map((name) => ({ name, category: "DevOps" })),
 ];
 
 export const SKILL_POOLS: Record<Archetype, string[]> = {
@@ -128,7 +134,7 @@ export const MALE = { middle: ["Văn", "Đức", "Minh", "Quang", "Hữu", "Thà
 export const FEMALE = { middle: ["Thị", "Ngọc", "Thu", "Khánh", "Phương", "Mai", "Bảo", "Diệu", "Hà", "Thùy"], given: ["Lan", "Hương", "Linh", "Trang", "Ngân", "Chi", "Vy", "Thảo", "Nhung", "Quỳnh", "Yến", "Hạnh", "My", "Trâm", "Giang"] };
 
 export interface CompanyDef { name: string; domain: string; industry: string; size: string; city: string; about: string; status: "VERIFIED" | "PENDING" | "REJECTED" }
-export const COMPANIES: CompanyDef[] = [
+const BASE_COMPANIES: CompanyDef[] = [
     { name: "Công ty TNHH Giải pháp Nam Phong", domain: "namphong-tech.example", industry: "Phần mềm", size: "51-200", city: "Hà Nội", about: "Phát triển phần mềm quản lý cho chuỗi phòng khám và nhà thuốc (doanh nghiệp hư cấu dùng cho dữ liệu mẫu).", status: "VERIFIED" },
     { name: "Công ty CP Công nghệ Hải Đăng", domain: "haidang-digital.example", industry: "Tài chính - Fintech", size: "51-200", city: "Hà Nội", about: "Nền tảng thanh toán và ví điện tử cho doanh nghiệp nhỏ (doanh nghiệp hư cấu).", status: "VERIFIED" },
     { name: "Công ty TNHH Vạn Xuân Data", domain: "vanxuan-data.example", industry: "Thương mại điện tử", size: "201-500", city: "TP. Hồ Chí Minh", about: "Vận hành sàn thương mại điện tử và hệ thống gợi ý sản phẩm (doanh nghiệp hư cấu).", status: "VERIFIED" },
@@ -143,7 +149,32 @@ export const COMPANIES: CompanyDef[] = [
     { name: "Công ty TNHH Tân Á Trading", domain: "tana-trading.example", industry: "Thương mại", size: "1-10", city: "Hà Nội", about: "Hồ sơ bị từ chối do giấy phép kinh doanh không hợp lệ (doanh nghiệp hư cấu).", status: "REJECTED" },
 ];
 
-export const REPRESENTATIVES = ["Lê Hoài Nam", "Phạm Quốc Bảo", "Vũ Thanh Tùng", "Trần Minh Châu", "Đặng Hữu Phước", "Hoàng Gia Huy", "Ngô Thu Thủy", "Bùi Anh Dũng", "Đỗ Khánh Linh", "Dương Văn Hậu", "Lý Bảo Ngọc", "Phan Quang Vinh"];
+const toAscii = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const EXTRA_COMPANY_SEEDS: [string, string][] = [
+    ["Rạng Đông Software", "Phần mềm"], ["Cửu Long Cloud", "Điện toán đám mây"], ["Trường Sơn Analytics", "Phân tích dữ liệu"], ["Hồng Hà Fintech", "Tài chính - Fintech"],
+    ["Bạch Mã Security", "An toàn thông tin"], ["Phú Xuân Retail Tech", "Thương mại điện tử"], ["Ngọc Lan Health", "Y tế số"], ["Thiên Mã Robotics", "Trí tuệ nhân tạo"],
+    ["Âu Lạc Media", "Truyền thông số"], ["Đông Du EduTech", "Giáo dục"], ["Sao Mai Telecom", "Viễn thông"], ["Hương Giang Travel", "Du lịch - Khách sạn"],
+    ["Bảo Long Insurtech", "Bảo hiểm số"], ["Cẩm Thạch Games", "Trò chơi điện tử"], ["Linh Chi Agritech", "Nông nghiệp thông minh"], ["Minh Châu Logistics", "Logistics"],
+    ["Thanh Bình DevOps", "Phần mềm"], ["Kim Ngưu Mobile", "Phần mềm"], ["Hoàng Mai IoT", "Internet vạn vật"], ["Lạc Hồng Data", "Phân tích dữ liệu"],
+    ["Tây Sơn Embedded", "Hệ thống nhúng"], ["Việt Tiến Commerce", "Thương mại điện tử"], ["An Phước Bank Tech", "Tài chính - Fintech"], ["Quang Trung Cyber", "An toàn thông tin"],
+    ["Hạ Long Smart City", "Thành phố thông minh"], ["Đại Việt Cloud", "Điện toán đám mây"], ["Thủy Tiên Design Studio", "Thiết kế"], ["Phong Nha Tourism Tech", "Du lịch - Khách sạn"],
+    ["Cát Tiên AI", "Trí tuệ nhân tạo"], ["Bắc Hà ERP", "Phần mềm"], ["Nam Sách HR Tech", "Nhân sự số"], ["Tam Đảo Energy Tech", "Năng lượng"],
+    ["Ba Vì Foodtech", "Thực phẩm - Đồ uống"], ["Cổ Loa Blockchain Lab", "Công nghệ chuỗi khối"], ["Hội An Creative", "Truyền thông số"], ["Mê Kông Fulfillment", "Logistics"],
+];
+const SIZES = ["11-50", "51-200", "201-500", "1-10"];
+const CITIES = ["Hà Nội", "TP. Hồ Chí Minh", "Đà Nẵng"];
+/** 36 doanh nghiệp hư cấu bổ sung (sau 12 doanh nghiệp gốc): đa số VERIFIED, vài hồ sơ PENDING / REJECTED để thử luồng xét duyệt. */
+const EXTRA_COMPANIES: CompanyDef[] = EXTRA_COMPANY_SEEDS.map(([short, industry], k) => ({
+    name: "Công ty " + (k % 2 === 0 ? "TNHH " : "CP ") + short,
+    domain: toAscii(short) + ".example",
+    industry, size: SIZES[k % SIZES.length]!, city: CITIES[k % CITIES.length]!,
+    about: "Doanh nghiệp hoạt động trong lĩnh vực " + industry.toLowerCase() + " (doanh nghiệp hư cấu dùng cho dữ liệu mẫu).",
+    status: k % 12 === 7 ? "PENDING" : k % 17 === 12 ? "REJECTED" : "VERIFIED",
+}));
+export const COMPANIES: CompanyDef[] = [...BASE_COMPANIES, ...EXTRA_COMPANIES];
+
+const BASE_REPRESENTATIVES = ["Lê Hoài Nam", "Phạm Quốc Bảo", "Vũ Thanh Tùng", "Trần Minh Châu", "Đặng Hữu Phước", "Hoàng Gia Huy", "Ngô Thu Thủy", "Bùi Anh Dũng", "Đỗ Khánh Linh", "Dương Văn Hậu", "Lý Bảo Ngọc", "Phan Quang Vinh"];
+export const REPRESENTATIVES: string[] = COMPANIES.map((_, i) => BASE_REPRESENTATIVES[i] ?? [SURNAMES[i % SURNAMES.length], MALE.middle[i % MALE.middle.length], MALE.given[(i * 7) % MALE.given.length]].join(" "));
 
 export type CriteriaTemplate = "backend" | "frontend" | "data" | "short";
 export const CRITERIA: Record<CriteriaTemplate, { name: string; description: string; category: string; weight: number }[]> = {
@@ -191,8 +222,8 @@ export interface ChallengeDef {
     summary: string;
 }
 
-/** 30 bài toán; thứ tự cố định vì các tài khoản demo gắn với chỉ số (xem seed.ts). */
-export const CHALLENGES: ChallengeDef[] = [
+/** 30 bài toán gốc; thứ tự cố định vì các tài khoản demo gắn với chỉ số (xem seed.ts). */
+const BASE_CHALLENGES: ChallengeDef[] = [
     { company: 0, status: "CLOSED", title: "Tối ưu truy vấn báo cáo doanh thu", position: "Backend", tpl: "backend", req: ["SQL", "PostgreSQL", "Node.js"], pref: ["Redis", "Docker"], summary: "Các báo cáo doanh thu theo ngày chạy hơn 20 giây khi dữ liệu vượt 5 triệu dòng; cần phân tích kế hoạch truy vấn và đề xuất cách tối ưu." },
     { company: 0, status: "GRADING", title: "Xây dựng API đặt lịch hẹn khám", position: "Backend", tpl: "backend", req: ["Node.js", "REST API", "PostgreSQL"], pref: ["Docker", "TypeScript"], summary: "Thiết kế API đặt, đổi và hủy lịch khám, bảo đảm không đặt trùng khung giờ của cùng một bác sĩ." },
     { company: 0, status: "OPEN", title: "Trang quản trị kho hàng thời gian thực", position: "Frontend", tpl: "frontend", req: ["React", "TypeScript", "Tailwind CSS"], pref: ["Next.js", "REST API"], summary: "Dựng giao diện theo dõi tồn kho nhiều chi nhánh, cập nhật số liệu liên tục và cảnh báo sắp hết hàng." },
@@ -224,6 +255,42 @@ export const CHALLENGES: ChallengeDef[] = [
     { company: 8, status: "CLOSED", title: "Pipeline xử lý dữ liệu cảm biến IoT", position: "Data Engineer", tpl: "data", req: ["Python", "SQL", "Docker"], pref: ["PostgreSQL", "Linux"], summary: "Xây pipeline nhận, làm sạch và lưu dữ liệu cảm biến nhiệt độ từ 500 thiết bị." },
     { company: 9, status: "APPROVED", title: "Phân tích nghiệp vụ cho hệ thống đặt phòng", position: "Business Analyst", tpl: "short", req: ["Phân tích nghiệp vụ", "SQL", "Quản lý dự án"], pref: ["Figma"], summary: "Phân tích quy trình đặt phòng hiện tại và đề xuất yêu cầu cho hệ thống mới." },
 ];
+
+interface ChallengeTemplate { title: string; position: string; tpl: CriteriaTemplate; req: string[]; pref: string[]; summary: string }
+const CHALLENGE_TEMPLATES: ChallengeTemplate[] = [
+    { title: "Xây dựng API quản lý đơn hàng", position: "Backend", tpl: "backend", req: ["Node.js", "REST API", "PostgreSQL"], pref: ["Redis", "Docker"], summary: "Thiết kế API tạo, cập nhật và tra cứu đơn hàng, bảo đảm không trừ kho hai lần khi có yêu cầu đồng thời." },
+    { title: "Tối ưu chỉ mục và truy vấn chậm", position: "Backend", tpl: "backend", req: ["SQL", "PostgreSQL"], pref: ["Redis"], summary: "Phân tích kế hoạch thực thi của 10 truy vấn chậm nhất và đề xuất chỉ mục, cách viết lại truy vấn." },
+    { title: "Dịch vụ xác thực JWT và phân quyền", position: "Backend", tpl: "backend", req: ["Java", "Spring Boot", "REST API"], pref: ["Docker", "PostgreSQL"], summary: "Xây dựng dịch vụ đăng nhập với access token ngắn hạn, refresh token và phân quyền theo vai trò." },
+    { title: "Trang quản trị bán hàng", position: "Frontend", tpl: "frontend", req: ["React", "TypeScript", "Tailwind CSS"], pref: ["Next.js"], summary: "Dựng trang quản trị có bảng dữ liệu lọc, sắp xếp, phân trang và biểu mẫu thêm sản phẩm." },
+    { title: "Cổng thông tin khách hàng responsive", position: "Frontend", tpl: "frontend", req: ["HTML/CSS", "JavaScript", "React"], pref: ["TypeScript", "Figma"], summary: "Giao diện tra cứu hợp đồng và hóa đơn, hiển thị tốt trên điện thoại và hỗ trợ bàn phím." },
+    { title: "Bảng điều khiển phân tích doanh số", position: "Phân tích dữ liệu", tpl: "data", req: ["Python", "Pandas", "SQL"], pref: ["Power BI"], summary: "Tổng hợp dữ liệu bán hàng 12 tháng thành các chỉ số và biểu đồ trả lời câu hỏi của ban giám đốc." },
+    { title: "Mô hình dự đoán khách hàng rời bỏ", position: "Data Scientist", tpl: "data", req: ["Python", "Machine Learning", "Pandas"], pref: ["SQL"], summary: "Xây mô hình dự đoán khách hàng có nguy cơ rời bỏ và đánh giá bằng thước đo phù hợp với dữ liệu mất cân bằng." },
+    { title: "Phân loại văn bản phản hồi khách hàng", position: "AI Engineer", tpl: "data", req: ["Python", "NLP", "Machine Learning"], pref: ["FastAPI", "Docker"], summary: "Phân loại phản hồi tiếng Việt theo chủ đề và cảm xúc, đóng gói thành API đơn giản." },
+    { title: "Nhận dạng sản phẩm từ ảnh", position: "AI Engineer", tpl: "data", req: ["Python", "Computer Vision", "Deep Learning"], pref: ["FastAPI"], summary: "Nhận dạng 20 nhóm sản phẩm từ ảnh chụp kệ hàng và báo cáo độ chính xác theo điều kiện ánh sáng." },
+    { title: "Kiểm thử bảo mật API", position: "Security", tpl: "short", req: ["An toàn ứng dụng web", "REST API", "Linux"], pref: ["Python"], summary: "Kiểm thử một API mẫu trong môi trường phòng thí nghiệm và báo cáo lỗ hổng theo mức độ nghiêm trọng." },
+    { title: "Tự động hóa pipeline triển khai", position: "DevOps", tpl: "short", req: ["CI/CD", "Docker", "Git"], pref: ["Kubernetes", "Linux"], summary: "Thiết lập pipeline build, kiểm thử và triển khai tự động cho một dịch vụ mẫu." },
+    { title: "Giám sát hệ thống bằng container", position: "DevOps", tpl: "short", req: ["Docker", "Linux", "Kubernetes"], pref: ["AWS"], summary: "Dựng ngăn xếp giám sát và cảnh báo cho cụm container, mô tả cách đọc từng chỉ số." },
+    { title: "Thiết kế giao diện ứng dụng di động", position: "UI/UX", tpl: "frontend", req: ["Figma", "UI/UX", "HTML/CSS"], pref: ["React"], summary: "Thiết kế luồng đặt lịch trên di động, có bản mẫu tương tác và kết quả kiểm thử với 5 người dùng." },
+    { title: "Phân tích nghiệp vụ quy trình bán hàng", position: "Business Analyst", tpl: "short", req: ["Phân tích nghiệp vụ", "SQL", "Quản lý dự án"], pref: ["Figma"], summary: "Mô tả quy trình bán hàng hiện tại, chỉ ra điểm nghẽn và đề xuất yêu cầu cho hệ thống mới." },
+    { title: "Tài liệu hóa API công khai", position: "Technical Writer", tpl: "short", req: ["Viết tài liệu kỹ thuật", "REST API", "Git"], pref: ["Phân tích nghiệp vụ"], summary: "Viết tài liệu tham chiếu và hướng dẫn nhanh cho bộ API công khai dành cho đối tác." },
+    { title: "Dịch vụ xử lý hàng đợi tin nhắn", position: "Backend", tpl: "backend", req: ["Go", "Redis", "Docker"], pref: ["PostgreSQL"], summary: "Xây dịch vụ nhận và xử lý tin nhắn bất đồng bộ, có thử lại giới hạn và chống xử lý trùng." },
+    { title: "Pipeline dữ liệu theo thời gian thực", position: "Data Engineer", tpl: "data", req: ["Python", "SQL", "Docker"], pref: ["PostgreSQL", "Linux"], summary: "Xây pipeline nhận, làm sạch và lưu sự kiện từ ứng dụng để phục vụ báo cáo gần thời gian thực." },
+    { title: "Ứng dụng web thương mại điện tử mini", position: "Frontend", tpl: "frontend", req: ["Next.js", "TypeScript", "Tailwind CSS"], pref: ["React", "REST API"], summary: "Dựng luồng xem sản phẩm, giỏ hàng và thanh toán giả lập, tối ưu tốc độ tải trang." },
+];
+/** Trạng thái của 25 bài toán bổ sung (chỉ số 30 trở đi); nhiều bài CLOSED để có đủ kết quả, phỏng vấn và phúc tra. */
+const EXTRA_CHALLENGE_STATUSES: ChallengeStatusKey[] = [
+    "CLOSED", "OPEN", "CLOSED", "GRADING", "CLOSED", "CLOSED", "IN_PROGRESS", "CLOSED", "OPEN", "CLOSED", "CLOSED", "SCREENING", "CLOSED",
+    "CLOSED", "APPROVED", "CLOSED", "CLOSED", "GRADING", "CLOSED", "OPEN", "PENDING_REVIEW", "CLOSED", "IN_PROGRESS", "CLOSED", "CHANGES_REQUESTED",
+];
+const VERIFIED_COMPANY_IDX = COMPANIES.flatMap((c, i) => (c.status === "VERIFIED" && i >= 10 ? [i] : []));
+const EXTRA_CHALLENGES: ChallengeDef[] = EXTRA_CHALLENGE_STATUSES.map((status, k) => {
+    const t = CHALLENGE_TEMPLATES[k % CHALLENGE_TEMPLATES.length]!;
+    const company = VERIFIED_COMPANY_IDX[(k * 5) % VERIFIED_COMPANY_IDX.length]!;
+    return { company, status, title: t.title + " — " + COMPANIES[company]!.name.replace(/^Công ty (TNHH|CP) /, ""), position: t.position, tpl: t.tpl, req: t.req, pref: t.pref, summary: t.summary };
+});
+
+/** 55 bài toán: 30 bài gốc + 25 bài bổ sung. */
+export const CHALLENGES: ChallengeDef[] = [...BASE_CHALLENGES, ...EXTRA_CHALLENGES];
 
 export const COMMENTS_HIGH = ["Giải pháp rõ ràng, mã sạch và có kiểm thử đầy đủ.", "Hoàn thành tốt, phần xử lý trường hợp biên được làm cẩn thận.", "Trình bày mạch lạc, lựa chọn kỹ thuật có lý do cụ thể."];
 export const COMMENTS_MID = ["Đáp ứng phần lớn yêu cầu, cần bổ sung thêm kiểm thử.", "Hướng đi đúng nhưng một số chỗ chưa xử lý lỗi đầy đủ.", "Kết quả ổn, tài liệu còn sơ sài ở phần cài đặt."];

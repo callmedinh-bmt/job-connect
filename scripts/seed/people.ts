@@ -91,7 +91,7 @@ export const DEMO = {
     school: "school.demo@ptit.example",
 } as const;
 
-const STUDENT_COUNT = 60;
+const STUDENT_COUNT = 90;
 const DEMO_SKILLS = ["React", "TypeScript", "Tailwind CSS", "Node.js", "REST API", "Git", "SQL", "PostgreSQL"];
 
 function personName(rand: Rand, used: Set<string>): { name: string; male: boolean } {
@@ -109,7 +109,7 @@ function personName(rand: Rand, used: Set<string>): { name: string; male: boolea
 export function buildPeople(now: Date, existing: ExistingOrg): People {
     const rand = new Rand(20260101);
     const at = (daysAgo: number) => new Date(now.getTime() - daysAgo * DAY);
-    const usedNames = new Set<string>(["Trần Minh Khang", "Lê Hoài Nam", "Phạm Thu Hà", "Nguyễn Văn Khoa"]);
+    const usedNames = new Set<string>(["Trần Minh Khang", "Lê Hoài Nam", "Phạm Thu Hà", "Nguyễn Văn Khoa", "Lê Quang Huy", "Trần Thị Mai", "Đỗ Hữu Phước", "Vũ Ngọc Anh"]);
 
     // --- Tổ chức ---
     const schoolId = existing.schoolId ?? detId("school:" + SCHOOL.code, at(205));
@@ -145,6 +145,10 @@ export function buildPeople(now: Date, existing: ExistingOrg): People {
     const staff = [
         { id: addUser("school:0", "Phạm Thu Hà", DEMO.school, "SCHOOL", at(204)), name: "Phạm Thu Hà" },
         { id: addUser("school:1", "Nguyễn Văn Khoa", "phong.dtth@ptit.example", "SCHOOL", at(203)), name: "Nguyễn Văn Khoa" },
+        { id: addUser("school:2", "Lê Quang Huy", "phong.ctsv@ptit.example", "SCHOOL", at(202)), name: "Lê Quang Huy" },
+        { id: addUser("school:3", "Trần Thị Mai", "phong.khcn@ptit.example", "SCHOOL", at(201)), name: "Trần Thị Mai" },
+        { id: addUser("school:4", "Đỗ Hữu Phước", "khoa.cntt@ptit.example", "SCHOOL", at(200)), name: "Đỗ Hữu Phước" },
+        { id: addUser("school:5", "Vũ Ngọc Anh", "trung-tam.vl@ptit.example", "SCHOOL", at(199)), name: "Vũ Ngọc Anh" },
     ];
 
     // --- Doanh nghiệp ---

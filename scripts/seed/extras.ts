@@ -133,20 +133,35 @@ export function buildExtras(now: Date, people: People, world: World): Extras {
             out.bookmarks.push({ userId: st.userId, challengeId: c.id, createdAt: at, updatedAt: at });
         }
     }
+    const visibleIdx = world.challenges.filter((c) => !["DRAFT", "PENDING_REVIEW", "CHANGES_REQUESTED", "REJECTED"].includes(c.status)).map((c) => c.idx);
+    const REPORT_REASONS = ["Mô tả bài toán chưa nêu rõ phạm vi công việc.", "Khối lượng ước tính thấp hơn nhiều so với yêu cầu thực tế.", "Thông tin quyền sở hữu bài làm chưa rõ ràng.", "Doanh nghiệp phản hồi câu hỏi quá chậm.", "Tiêu chí chấm điểm khác với mô tả ban đầu."];
+    const generatedReports = Array.from({ length: 42 }, (_, k) => {
+        const status = (["OPEN", "RESOLVED", "DISMISSED"] as const)[k % 3]!;
+        return {
+            ch: visibleIdx[(k * 3 + 1) % visibleIdx.length]!, student: 1 + ((k * 7) % 80), reason: REPORT_REASONS[k % REPORT_REASONS.length]!, status,
+            resolution: status === "OPEN" ? null : status === "RESOLVED" ? "Nhà trường đã trao đổi và doanh nghiệp đã bổ sung thông tin." : "Đã đối chiếu nội dung, không có dấu hiệu vi phạm.",
+        };
+    });
     const reports: { ch: number; student: number; reason: string; status: "OPEN" | "RESOLVED" | "DISMISSED"; resolution: string | null }[] = [
         { ch: 15, student: 10, reason: "Mô tả bài toán yêu cầu làm sản phẩm thật nhưng không nêu rõ quyền sở hữu bài làm.", status: "OPEN", resolution: null },
         { ch: 12, student: 11, reason: "Kết quả công bố chậm hơn thời hạn cam kết.", status: "RESOLVED", resolution: "Nhà trường đã nhắc doanh nghiệp; kết quả được công bố bổ sung." },
         { ch: 27, student: 12, reason: "Tiêu đề bài toán gây hiểu nhầm về mức hỗ trợ.", status: "DISMISSED", resolution: "Đã đối chiếu nội dung, tiêu đề phù hợp với phần mô tả." },
+        ...generatedReports,
     ];
-    for (const r of reports) {
-        const at = new Date(nowMs - (3 + r.ch) * DAY);
-        out.violations.push({ id: detId("report:" + r.ch, at), reporterId: people.students[r.student]!.userId, challengeId: world.challenges[r.ch]!.id, reason: r.reason, status: r.status, resolution: r.resolution, createdAt: at, updatedAt: at });
-        audits.push({ actor: people.students[r.student]!.userId, action: "violation_report.create", entityType: "violation_report", entityId: detId("report:" + r.ch, at), at });
-        for (const s of people.staff) notify(s.id, "SYSTEM", "Báo cáo vi phạm mới", r.reason, "/school/reports", at, "report:" + r.ch);
+    for (const [n, r] of reports.entries()) {
+        const at = new Date(nowMs - (3 + (n % 40)) * DAY);
+        out.violations.push({ id: detId("report:" + n, at), reporterId: people.students[r.student]!.userId, challengeId: world.challenges[r.ch]!.id, reason: r.reason, status: r.status, resolution: r.resolution, createdAt: at, updatedAt: at });
+        audits.push({ actor: people.students[r.student]!.userId, action: "violation_report.create", entityType: "violation_report", entityId: detId("report:" + n, at), at });
+        for (const s of people.staff) notify(s.id, "SYSTEM", "Báo cáo vi phạm mới", r.reason, "/school/reports", at, "report:" + n);
     }
     [{ ch: 2, student: 3, msg: "Điểm phù hợp thấp dù em có 2 dự án React và TypeScript trong hồ sơ.", status: "OPEN" as const },
      { ch: 16, student: 5, msg: "Em ở Hà Nội nhưng điều kiện địa điểm bị tính 0 điểm.", status: "REVIEWED" as const },
-     { ch: 3, student: 8, msg: "Kỹ năng Pandas của em có link chứng minh nhưng vẫn bị tính tự khai.", status: "OPEN" as const }].forEach((f, i) => {
+     { ch: 3, student: 8, msg: "Kỹ năng Pandas của em có link chứng minh nhưng vẫn bị tính tự khai.", status: "OPEN" as const },
+     ...Array.from({ length: 42 }, (_, k) => ({
+        ch: visibleIdx[(k * 5 + 2) % visibleIdx.length]!, student: 1 + ((k * 11) % 80),
+        msg: ["Điểm phù hợp thấp dù hồ sơ có dự án liên quan.", "Điều kiện địa điểm bị tính sai so với nơi em ở.", "Kỹ năng đã có link chứng minh nhưng vẫn bị tính tự khai.", "Điểm tiềm năng chưa phản ánh kết quả các bài trước."][k % 4]!,
+        status: (k % 3 === 1 ? "REVIEWED" : "OPEN") as "OPEN" | "REVIEWED",
+     }))].forEach((f, i) => {
         const at = new Date(nowMs - (i + 2) * DAY);
         const st = people.students[f.student]!;
         out.feedback.push({ id: detId("feedback:" + i, at), userId: st.userId, challengeId: world.challenges[f.ch]!.id, studentId: st.profileId, message: f.msg, status: f.status, createdAt: at, updatedAt: at });
