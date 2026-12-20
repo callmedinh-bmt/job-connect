@@ -83,12 +83,13 @@ export default async function SchoolMonitoringPage({ searchParams }: PageProps) 
         nextCursor = page.nextCursor;
         reports = page.items.map((raw) => {
             const r = raw as {
-                id: string; challengeTitle: string; companyName: string; reporterName: string;
+                id: string; challengeId: string; challengeTitle: string; companyName: string; reporterName: string;
                 reporterRole: "STUDENT" | "COMPANY" | "SCHOOL"; reason: string; status: ReportStatus;
                 resolution: string | null; createdAt: Date;
             };
             return {
                 id: r.id,
+                challengeId: r.challengeId,
                 challengeTitle: r.challengeTitle,
                 companyName: r.companyName,
                 reporterName: r.reporterName,

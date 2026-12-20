@@ -80,9 +80,29 @@ export interface CartesianChartProps {
     series: ChartSeries[];
     height?: number;
     className?: string;
+    /** "vertical" vẽ thanh nằm ngang: dùng khi nhãn nhóm dài (tên khoa, ngành) để không bị cắt hoặc chồng nhau. */
+    layout?: "horizontal" | "vertical";
 }
 
-export function BarChartCard({ title, description, data, xKey, xLabel = "Nhóm", series, height, className }: CartesianChartProps) {
+const ROW_HEIGHT = 40;
+
+export function BarChartCard({ title, description, data, xKey, xLabel = "Nhóm", series, height, className, layout = "horizontal" }: CartesianChartProps) {
+    if (layout === "vertical") {
+        return (
+            <ChartShell {...{ title, description, data, className, series }} height={height ?? Math.max(200, data.length * ROW_HEIGHT * series.length + 24)} categoryKey={xKey} categoryLabel={xLabel}>
+                <BarChart data={data} layout="vertical" margin={{ top: 4, right: 40, bottom: 0, left: 8 }}>
+                    <CartesianGrid horizontal={false} stroke={GRID} />
+                    <XAxis type="number" tick={AXIS} tickLine={false} axisLine={false} tickFormatter={fmt} />
+                    <YAxis type="category" dataKey={xKey} width={170} interval={0} tick={AXIS} tickLine={false} axisLine={false} />
+                    <Tooltip formatter={fmt} contentStyle={tooltipStyle} cursor={{ fill: "var(--color-bg-secondary)" }} />
+                    {series.length > 1 && <Legend iconType="circle" wrapperStyle={{ fontSize: 13 }} />}
+                    {series.map((s, i) => (
+                        <Bar key={s.key} dataKey={s.key} name={s.label} fill={PALETTE[i % PALETTE.length]} radius={[0, 4, 4, 0]} label={{ position: "right", fontSize: 12, fill: "var(--color-text-secondary)", formatter: fmt }} />
+                    ))}
+                </BarChart>
+            </ChartShell>
+        );
+    }
     return (
         <ChartShell {...{ title, description, data, height, className, series }} categoryKey={xKey} categoryLabel={xLabel}>
             <BarChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>

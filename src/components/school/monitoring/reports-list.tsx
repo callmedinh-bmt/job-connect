@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AlertCircle, CheckCircle, Circle, Clock } from "@untitledui/icons";
 import { BadgeWithIcon } from "@/components/base/badges/badges";
@@ -16,6 +17,7 @@ import { ROLE_LABEL } from "@/modules/common/labels";
 
 export interface MonitoringReportRow {
     id: string;
+    challengeId: string;
     challengeTitle: string;
     companyName: string;
     reporterName: string;
@@ -67,7 +69,7 @@ function ReportItem({ item }: { item: MonitoringReportRow }) {
         <li className="flex flex-col gap-3 p-4 md:p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex min-w-0 flex-col gap-0.5">
-                    <p className="text-md font-semibold text-primary">{item.challengeTitle}</p>
+                    <Link href={`/school/reviews/${item.challengeId}`} className="text-md font-semibold text-primary hover:text-brand-secondary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">{item.challengeTitle}</Link>
                     <p className="text-sm text-tertiary">
                         {item.companyName} · Báo cáo bởi {item.reporterName} ({ROLE_LABEL[item.reporterRole]}) ·{" "}
                         <span className="tabular">{formatDateTime(item.createdAt)}</span>

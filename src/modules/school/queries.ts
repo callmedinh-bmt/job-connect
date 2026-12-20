@@ -826,7 +826,32 @@ export async function listMatchFeedback(actor: Actor, input: Partial<MatchFeedba
         .orderBy(desc(schema.matchFeedback.createdAt), desc(schema.matchFeedback.id))
         .limit(filter.limit + 1);
 
-    return paginateRows(rows, filter.limit);
+    const page = paginateRows(rows, filter.limit);
+    if (page.items.length === 0) return page;
+
+    // Kèm điểm AI đang bị báo sai để người xem biết sai ở thành phần nào; ưu tiên điểm chốt lúc ứng tuyển.
+    const scoreRows = await db
+        .select({
+            challengeId: schema.matchScores.challengeId,
+            studentId: schema.matchScores.studentId,
+            kind: schema.matchScores.kind,
+            fitScore: schema.matchScores.fitScore,
+            potentialScore: schema.matchScores.potentialScore,
+            components: schema.matchScores.components,
+            explanation: schema.matchScores.explanation,
+            algorithmVersion: schema.matchScores.algorithmVersion,
+        })
+        .from(schema.matchScores)
+        .where(and(
+            inArray(schema.matchScores.challengeId, page.items.map((r) => r.challengeId)),
+            inArray(schema.matchScores.studentId, page.items.map((r) => r.studentId)),
+        ));
+    const scoreOf = (challengeId: string, studentId: string) => {
+        const mine = scoreRows.filter((s) => s.challengeId === challengeId && s.studentId === studentId);
+        return mine.find((s) => s.kind === "SNAPSHOT") ?? mine[0] ?? null;
+    };
+
+    return { ...page, items: page.items.map((r) => ({ ...r, score: scoreOf(r.challengeId, r.studentId) })) };
 }
 
 /** Danh sách các phiên bản thuật toán matching. */

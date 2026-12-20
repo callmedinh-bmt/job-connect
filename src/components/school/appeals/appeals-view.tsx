@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowRight, RefreshCcw01 } from "@untitledui/icons";
 import { Button } from "@/components/base/buttons/button";
 import { CursorPagination } from "@/components/shared/cursor-pagination";
@@ -13,6 +14,7 @@ import { SimpleTable, type SimpleColumn } from "@/components/school/monitoring/s
 
 export interface AppealRow {
     id: string;
+    challengeId: string;
     challengeTitle: string;
     companyName: string;
     studentName: string;
@@ -47,7 +49,7 @@ const COLUMNS: SimpleColumn<AppealRow>[] = [
         label: "Bài toán",
         cell: (r) => (
             <div className="flex min-w-0 flex-col gap-0.5">
-                <span className="text-primary">{r.challengeTitle}</span>
+                <Link href={`/school/reviews/${r.challengeId}`} className="font-semibold text-primary hover:text-brand-secondary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">{r.challengeTitle}</Link>
                 <span className="text-xs text-tertiary">{r.companyName}</span>
             </div>
         ),

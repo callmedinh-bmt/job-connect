@@ -145,6 +145,7 @@ export function AiMonitoringView({ enabled, currentVersion, currentWeights, dist
                             data={distribution.byFaculty.map((f) => ({ name: f.facultyName, avg: Math.round(f.avgFitScore * 10) / 10 }))}
                             xKey="name"
                             xLabel="Khoa"
+                            layout="vertical"
                             series={[{ key: "avg", label: "Điểm trung bình" }]}
                         />
                         <BarChartCard
@@ -153,6 +154,7 @@ export function AiMonitoringView({ enabled, currentVersion, currentWeights, dist
                             data={majorsTop.map((m) => ({ name: m.majorName, avg: Math.round(m.avgFitScore * 10) / 10 }))}
                             xKey="name"
                             xLabel="Ngành"
+                            layout="vertical"
                             series={[{ key: "avg", label: "Điểm trung bình" }]}
                         />
                     </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { AlertTriangle, Clock, Eye } from "@untitledui/icons";
 import { BadgeWithIcon } from "@/components/base/badges/badges";
 import { CursorPagination } from "@/components/shared/cursor-pagination";
@@ -84,7 +85,7 @@ const CHALLENGE_COLUMNS: SimpleColumn<MonitoringChallengeRow>[] = [
         label: "Bài toán",
         cell: (r) => (
             <div className="flex min-w-0 flex-col gap-0.5">
-                <span className="font-semibold text-primary">{r.title}</span>
+                <Link href={`/school/reviews/${r.id}`} className="font-semibold text-primary hover:text-brand-secondary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">{r.title}</Link>
                 <span className="text-xs font-normal text-tertiary">{r.companyName}</span>
             </div>
         ),

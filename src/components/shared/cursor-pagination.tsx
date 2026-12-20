@@ -24,7 +24,7 @@ export function CursorPagination({ nextCursor, shown }: CursorPaginationProps) {
 
     return (
         <nav aria-label="Phân trang" className="flex justify-center py-4">
-            <Button href={`${pathname}?${qs}`} color="secondary" size="md" iconTrailing={ChevronDown}>
+            <Button href={`${pathname}?${qs}`} routerOptions={{ scroll: false }} color="secondary" size="md" iconTrailing={ChevronDown}>
                 Tải thêm
             </Button>
         </nav>

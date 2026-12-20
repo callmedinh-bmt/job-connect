@@ -14,11 +14,12 @@ export default async function SchoolAppealsPage({ searchParams }: PageProps) {
 
     const items: AppealRow[] = page.items.map((raw) => {
         const r = raw as {
-            id: string; challengeTitle: string; companyName: string; studentName: string; studentCode: string | null;
+            id: string; challengeId: string; challengeTitle: string; companyName: string; studentName: string; studentCode: string | null;
             status: string; companyReply: string | null; createdAt: Date;
         };
         return {
             id: r.id,
+            challengeId: r.challengeId,
             challengeTitle: r.challengeTitle,
             companyName: r.companyName,
             studentName: r.studentName,

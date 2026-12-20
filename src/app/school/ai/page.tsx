@@ -1,6 +1,7 @@
 import { requirePageActor } from "@/lib/session";
 import { FEEDBACK_STATUS } from "@/modules/common/enums";
 import { getAiScoreDistribution, getSettings, listAlgorithmVersions, listFaculties, listMajors, listMatchFeedback } from "@/modules/school/queries";
+import type { MatchExplanation } from "@/modules/matching/schema";
 import type { MatchWeightsInput } from "@/modules/school/dto";
 import { AiMonitoringView, type AiFeedbackRow, type AiVersionRow } from "@/components/school/ai/ai-monitoring-view";
 
@@ -27,18 +28,30 @@ export default async function SchoolAiPage({ searchParams }: PageProps) {
 
     const feedback: AiFeedbackRow[] = feedbackPage.items.map((raw) => {
         const r = raw as {
-            id: string; userName: string; userRole: "STUDENT" | "COMPANY" | "SCHOOL"; challengeTitle: string;
+            id: string; userName: string; userRole: "STUDENT" | "COMPANY" | "SCHOOL"; challengeTitle: string; challengeId: string;
             studentCode: string | null; message: string; status: "OPEN" | "REVIEWED"; createdAt: Date;
+            score: { kind: "LIVE" | "SNAPSHOT"; fitScore: number; potentialScore: number | null; explanation: MatchExplanation; algorithmVersion: number } | null;
         };
         return {
             id: r.id,
             userName: r.userName,
             userRole: r.userRole,
             challengeTitle: r.challengeTitle,
+            challengeId: r.challengeId,
             studentCode: r.studentCode,
             message: r.message,
             status: r.status,
             createdAt: r.createdAt.toISOString(),
+            score: r.score && {
+                isSnapshot: r.score.kind === "SNAPSHOT",
+                fitScore: r.score.fitScore,
+                potentialScore: r.score.potentialScore,
+                algorithmVersion: r.score.algorithmVersion,
+                components: r.score.explanation.components,
+                matchedSkills: r.score.explanation.matchedSkills,
+                missingSkills: r.score.explanation.missingSkills,
+                missingData: r.score.explanation.missingData,
+            },
         };
     });
 
