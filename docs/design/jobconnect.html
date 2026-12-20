@@ -1,0 +1,88 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thiết kế JobConnect</title>
+<style>
+:root{--b25:#fffbfb;--b50:#fef2f3;--b100:#fde3e6;--b600:#c8102e;--b700:#a60e28;--b900:#731324;--g50:#f9fafb;--g100:#f2f4f7;--g200:#eaecf0;--g300:#d0d5dd;--g500:#667085;--g600:#475467;--g900:#101828}
+*{box-sizing:border-box}body{font:15px/1.6 Inter,system-ui,sans-serif;color:var(--g900);margin:0;background:#fff}
+main{max-width:1080px;margin:0 auto;padding:40px 24px 96px}h1{font-size:32px;letter-spacing:-.02em;margin:0 0 8px}h2{font-size:22px;margin:48px 0 12px;padding-top:24px;border-top:1px solid var(--g200)}h3{font-size:16px;margin:24px 0 6px}
+p,li{color:var(--g600);max-width:72ch}code{background:var(--g100);padding:1px 6px;border-radius:4px;font-size:13px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--g200);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--g50)}
+.sw{display:flex;gap:0;margin:8px 0}.sw i{flex:1;height:40px;font:11px/40px monospace;text-align:center;color:#fff}
+.wire{border:1px solid var(--g300);border-radius:12px;display:grid;overflow:hidden;font-size:12px;margin:12px 0}.wire div{padding:10px;border:1px dashed var(--g300);background:var(--g50);color:var(--g600)}.wire .m{background:#fff;font-weight:600;color:var(--g900)}
+.tag{display:inline-block;background:var(--b50);color:var(--b700);border-radius:999px;padding:0 10px;font-size:12px;font-weight:600}
+</style></head><body><main>
+<h1>Thiết kế giao diện JobConnect</h1>
+<p>Tài liệu thiết kế trước khi implement (luồng frontend, mục 21). Chế độ: <b>Operate</b> cho dashboard, <b>Persuade</b> cho trang chủ. Nền tảng: Next.js 16, Untitled UI React, Tailwind v4, React Aria. Mọi dữ liệu lấy từ service/PostgreSQL.</p>
+
+<h2>1. Token và nền tảng thị giác</h2>
+<div class="sw"><i style="background:#fffbfb;color:#101828">25</i><i style="background:#fef2f3;color:#101828">50</i><i style="background:#fde3e6;color:#101828">100</i><i style="background:#fbcdd3;color:#101828">200</i><i style="background:#f69fab;color:#101828">300</i><i style="background:#ee6478;color:#101828">400</i><i style="background:#de344e;color:#fff">500</i><i style="background:#c8102e;color:#fff">600</i><i style="background:#a60e28;color:#fff">700</i><i style="background:#8a1126;color:#fff">800</i><i style="background:#731324;color:#fff">900</i><i style="background:#420814;color:#fff">950</i></div>
+<ul><li>Chỉ dùng token ngữ nghĩa của Untitled UI: <code>text-primary</code>, <code>bg-secondary</code>, <code>border-secondary</code>, <code>bg-brand-solid</code>. Không viết mã màu trực tiếp trong component.</li>
+<li>Đỏ brand-600 cho nút chính, liên kết, mục đang chọn, điểm nhấn. Không tô đỏ mảng lớn trong dashboard. Trạng thái lỗi/xóa dùng <code>*-destructive</code> kèm biểu tượng và chữ rõ nghĩa (không chỉ màu).</li>
+<li>Chữ: Inter (subset vietnamese, <code>next/font</code>). Thang cố định rem 12/14/16/18/20/24/30/36; body 14-16px, tiêu đề trang 24-30px; số liệu dùng <code>tabular-nums</code>.</li>
+<li>Chế độ sáng mặc định, có tối (class <code>dark-mode</code> có sẵn trong theme). Bo góc 8-12px, viền mảnh 1px, bóng nhẹ có offset và blur. Không gradient chữ, không viền trái màu, không thẻ lồng thẻ.</li>
+<li>Selection, caret, scrollbar, focus ring theo brand (<code>accent-color</code>, <code>::selection</code>, <code>scrollbar-color</code>).</li></ul>
+
+<h2>2. Khung ứng dụng (3 vai trò)</h2>
+<div class="wire" style="grid-template-columns:220px 1fr"><div class="m">Sidebar: logo/tên · menu theo vai trò · thẻ tài khoản</div><div><b>Topbar:</b> breadcrumb · ô tìm nhanh · chuông thông báo (số chưa đọc) · chuyển sáng/tối · avatar menu<br><br><b>Nội dung:</b> PageHeader (tiêu đề, mô tả, hành động chính bên phải) → bộ lọc/tab → khối nội dung</div></div>
+<ul><li>Desktop ≥1280: sidebar 280px cố định. 768-1279: sidebar thu gọn icon. &lt;768: ngăn kéo (hamburger), bảng chuyển thành danh sách thẻ nhiều dòng; kiểm tra ở 375, 768, 1280, 1536.</li>
+<li>Menu: <b>Sinh viên</b> Tổng quan · Bài toán · Hồ sơ · Đơn của tôi · Kết quả · Phỏng vấn · Đã lưu · Thông báo · Cài đặt. <b>Doanh nghiệp</b> Tổng quan · Bài toán · Tạo bài toán · Báo cáo · Hồ sơ doanh nghiệp · Thành viên · Thông báo. <b>Nhà trường</b> Tổng quan · Duyệt bài toán · Doanh nghiệp · Sinh viên · Giám sát · Phúc tra · Giám sát AI · Báo cáo · Quản trị.</li>
+<li>Landmark: <code>header</code>, <code>nav</code>, <code>main#main</code>, liên kết "Bỏ qua đến nội dung".</li></ul>
+
+<h2>3. Thành phần dùng chung (src/components/shared)</h2>
+<table><tr><th>Thành phần</th><th>Nội dung</th></tr>
+<tr><td>PageHeader</td><td>Tiêu đề, mô tả, badge trạng thái, nhóm nút. Tiêu đề nằm trên cùng bên trái.</td></tr>
+<tr><td>StatCard</td><td>Nhãn, giá trị, <b>so sánh với kỳ trước</b> (mũi tên + %, màu kèm chữ "tăng/giảm"). Dùng thưa; không lặp 4 thẻ y hệt thành cấu trúc trang.</td></tr>
+<tr><td>DataTable (client)</td><td>Tìm kiếm, lọc nhiều điều kiện (URL), sắp xếp, chọn cột hiển thị, chọn nhiều dòng + thanh hành động hàng loạt, xuất Excel (job nền), phân trang cursor ("Tải thêm"), skeleton/rỗng/lỗi. Trên mobile hiện thẻ.</td></tr>
+<tr><td>FilterBar</td><td>Form GET: ô tìm, select, khoảng ngày, khoảng điểm (slider), nút lưu bộ lọc (localStorage + URL).</td></tr>
+<tr><td>StatusBadge</td><td>Bảng ánh xạ trạng thái → nhãn tiếng Việt + màu + biểu tượng (bài toán, đơn, phúc tra, phỏng vấn).</td></tr>
+<tr><td>Timeline</td><td>Dòng thời gian trạng thái (application_status_history, audit_logs): chấm, tên bước, người thực hiện, thời gian giờ Việt Nam, lý do.</td></tr>
+<tr><td>AiScore</td><td>Vòng tròn/điểm số + nhãn "AI gợi ý" + nút "Cách tính" (mở panel: 4 thành phần, kỹ năng khớp có dấu tích, kỹ năng thiếu, 3 việc nên làm, thành phần tiềm năng đã dùng) + "Báo điểm chưa đúng". Trạng thái "Đang tính" tự làm mới; "Không dùng điểm AI".</td></tr>
+<tr><td>EmptyState / ErrorState / Forbidden / Skeleton</td><td>Rỗng có hướng dẫn bước tiếp; lỗi có nút "Thử lại"; không có quyền giải thích và đưa về trang phù hợp; skeleton cùng bố cục với nội dung.</td></tr>
+<tr><td>FormSection</td><td>Nhóm mục, gợi ý, ví dụ, đếm ký tự, lỗi ngay tại ô (Zod dùng chung client/server), tự lưu nháp (debounce, báo "Đã lưu lúc …").</td></tr>
+<tr><td>Charts (Recharts)</td><td>Cột, đường, phân bố điểm (histogram), phễu; màu từ token, chú thích bằng chữ, có bảng số liệu thay thế cho trình đọc màn hình.</td></tr></table>
+
+<h2>4. Màn hình công khai</h2>
+<h3>Trang chủ (Persuade)</h3>
+<ul><li>Hero: tiêu đề + ô tìm bài toán + 2 nút; chữ hiện ngay, không chờ 3D. Nền khói đỏ/trắng (shader fbm + domain warping, lệch theo con trỏ), lớp phủ trắng bảo đảm tương phản AA.</li>
+<li>Sau đó: số liệu thật từ DB → quy trình 7 bước → lợi ích theo vai trò (tab) kèm <b>cảnh 3D mạng điểm</b> (3 bên: doanh nghiệp, nhà trường, sinh viên; chuyển động theo cuộn) → bài toán đang mở → doanh nghiệp đã xác minh → ví dụ bảng tiêu chí → cam kết sở hữu và dữ liệu cá nhân → FAQ → chân trang. Không bịa lời nhận xét, logo, số liệu.</li>
+<li>Three.js: <code>next/dynamic ssr:false</code> trong Client Component; DPR ≤ 1.5; dừng vẽ khi ẩn tab/ra khỏi màn hình (IntersectionObserver, visibilitychange); dispose geometry/material/texture; fallback gradient tĩnh khi reduced-motion, máy yếu (hardwareConcurrency ≤ 2 hoặc deviceMemory ≤ 2), không có WebGL. Chỉ dùng ở trang chủ và đăng nhập.</li>
+<li>Chuyển động: một khoảnh khắc chính (khói + mạng 3D); các khối khác chỉ hiện nhẹ, easing exponential ease-out, tắt khi reduced-motion.</li></ul>
+<h3>Danh sách và chi tiết bài toán</h3>
+<div class="wire" style="grid-template-columns:260px 1fr"><div class="m">Bộ lọc: lĩnh vực, kỹ năng, hình thức, địa điểm, lương/trợ cấp, hạn nộp, số giờ làm, (SV) % phù hợp</div><div>Thẻ: tên · doanh nghiệp (tick xác minh) · kỹ năng · số vị trí · số suất · số đơn · còn lại … ngày · quyền lợi · (SV) <b>% phù hợp</b> + nhãn AI</div></div>
+<div class="wire" style="grid-template-columns:1fr 340px"><div class="m">Tab: Tổng quan (bối cảnh, vấn đề, yêu cầu, sản phẩm nộp) · Tiêu chí chấm (bảng trọng số) · Mốc thời gian · Hỏi đáp công khai · Tương tự</div><div><b>Cột bên:</b> nút Ứng tuyển, hạn, số suất, quyền lợi, điều khoản sở hữu; (SV) khung <b>Mức phù hợp</b>: vòng %, 4 thanh thành phần, kỹ năng khớp ✓, thiếu, 3 việc nên làm, nút cập nhật hồ sơ</div></div>
+<h3>Đăng nhập / đăng ký</h3><p>Hai cột: form (email, mật khẩu, chọn vai trò khi đăng ký chỉ STUDENT/COMPANY, lỗi tại ô, giới hạn tần suất) và nền Three.js nhẹ (hoặc gradient). Có xác minh email, quên/đặt lại mật khẩu.</p>
+
+<h2>5. Sinh viên</h2>
+<table><tr><th>Màn hình</th><th>Bố cục và dữ liệu</th></tr>
+<tr><td>Tổng quan</td><td>Hàng đầu: tiến độ hồ sơ (vòng + việc cần bổ sung), hạn nộp gần nhất (đếm ngược). Giữa: bài toán phù hợp nhất (% + lý do), đơn theo trạng thái (cột). Dưới: kỹ năng thiếu hay gặp, điểm trung bình theo nhóm tiêu chí (radar/cột), lịch phỏng vấn, hoạt động gần đây.</td></tr>
+<tr><td>Hồ sơ</td><td>Tab: Thông tin học tập (MSSV, khoa, ngành, năm, GPA tùy chọn) · Kỹ năng (mức 1-5, bằng chứng) · Dự án/chứng chỉ · CV (nhiều phiên bản) · Liên kết · Xem trước như doanh nghiệp thấy. Thanh tiến độ %, tự lưu nháp.</td></tr>
+<tr><td>Đơn của tôi</td><td>Chuyển Bảng/Kanban; chi tiết đơn có Timeline; nút rút đơn (trước khi nộp) kèm xác nhận.</td></tr>
+<tr><td>Không gian làm bài</td><td>Trái: đề bài, tài liệu, đếm ngược, danh sách sản phẩm cần nộp. Phải: form nộp (link Git https, demo, video, file báo cáo, ghi chú) + lịch sử phiên bản; báo rõ "bản cuối là bản được chấm".</td></tr>
+<tr><td>Kết quả</td><td>Điểm tổng, thứ hạng, điểm từng tiêu chí so với trung bình, nhận xét, phân bố ẩn danh, nút Gửi phúc tra (còn 5 ngày).</td></tr>
+<tr><td>Khác</td><td>Đã lưu · Phỏng vấn (xác nhận / xin đổi giờ) · Thông báo · Cài đặt: đồng ý dữ liệu, chia sẻ kết quả bài trước, bật/tắt điểm AI, tải và xóa dữ liệu cá nhân.</td></tr></table>
+
+<h2>6. Doanh nghiệp</h2>
+<table><tr><th>Màn hình</th><th>Bố cục và dữ liệu</th></tr>
+<tr><td>Tổng quan</td><td>Phễu ứng tuyển, đơn theo ngày (đường), bài chờ chấm, hạn công bố kết quả (cảnh báo còn …), so sánh giữa các bài toán, việc cần xử lý có hạn.</td></tr>
+<tr><td>Tạo bài toán</td><td>Wizard 6 bước: Thông tin tuyển dụng → Bài toán → Sản phẩm nộp → Tiêu chí (tổng trọng số hiển thị live, báo lỗi khi ≠100, mẫu dựng sẵn) → Mốc thời gian → Quyền lợi và điều khoản → Xem trước. Nhân bản từ bài cũ. Giờ làm &gt; giới hạn thì chặn gửi duyệt.</td></tr>
+<tr><td>Quản lý ứng viên</td><td>Bảng: tên, ngành, GPA, % phù hợp, điểm tiềm năng, điểm bài làm (3 cột tách riêng), thời gian nộp đơn. Lọc: kỹ năng, ngành, GPA (nếu bật), khoảng điểm (slider), "Tiềm năng cao ≥75", "Đủ kỹ năng bắt buộc", "Điểm bài làm cao ≥8,0", lưu bộ lọc. Xem CV tại chỗ (ngăn trượt), so sánh tối đa 4 người, chọn/loại hàng loạt có lý do, hiện số suất còn lại, biểu đồ phân bố điểm. Mặc định sắp theo thời gian nộp đơn.</td></tr>
+<tr><td>Chấm bài</td><td>Chia đôi: trái bài nộp (link, file, ghi chú, chọn phiên bản), phải phiếu chấm theo tiêu chí (0-10 bước 0,5, nhận xét), tự lưu, cảnh báo lệch ≥3 điểm giữa hai người chấm, phân công người chấm.</td></tr>
+<tr><td>Xếp hạng</td><td>Tổng điểm, điểm từng tiêu chí, cách tính, xếp lịch phỏng vấn, chọn người (kiểm tra số vị trí), công bố kết quả (xác nhận số người, đếm ngược 14 ngày).</td></tr>
+<tr><td>Hồ sơ doanh nghiệp, thành viên, báo cáo</td><td>Mã số thuế, giấy phép, trạng thái xác minh; OWNER/RECRUITER/REVIEWER; báo cáo thời gian tuyển, tỷ lệ qua vòng, phân bố điểm, xuất Excel.</td></tr></table>
+
+<h2>7. Nhà trường</h2>
+<table><tr><th>Màn hình</th><th>Bố cục và dữ liệu</th></tr>
+<tr><td>Tổng quan</td><td>Hàng chờ duyệt (kèm thời gian chờ), SV tham gia theo khoa, tỷ lệ được tuyển, doanh nghiệp trễ kết quả, xu hướng theo tháng, kỹ năng được cần nhiều.</td></tr>
+<tr><td>Duyệt bài toán</td><td>Toàn bộ nội dung + danh sách kiểm tra (đề rõ ràng, khối lượng hợp lý, tiêu chí đo được, quyền lợi minh bạch, điều khoản công bằng) + so sánh phiên bản trước (diff) + bình luận theo mục; Duyệt / Yêu cầu sửa / Từ chối (bắt buộc lý do).</td></tr>
+<tr><td>Doanh nghiệp, Sinh viên</td><td>Xác minh, khóa tài khoản; nhập Excel (xem trước, báo lỗi từng dòng).</td></tr>
+<tr><td>Giám sát, Phúc tra</td><td>Bài toán đang chạy, vi phạm hạn, yêu cầu phúc tra (yêu cầu doanh nghiệp trả lời), báo cáo vi phạm.</td></tr>
+<tr><td>Giám sát AI</td><td>Phân bố điểm theo khoa/ngành, tỷ lệ được chọn theo khoảng điểm, phản hồi "điểm chưa đúng", phiên bản thuật toán, chỉnh trọng số (tạo phiên bản mới, có lý do), công tắc tắt toàn bộ AI.</td></tr>
+<tr><td>Quản trị</td><td>Khoa, ngành, kỹ năng, cài đặt hệ thống (giới hạn giờ làm...), tài khoản cán bộ, nhật ký thao tác có lọc, hàng đợi job hỏng.</td></tr></table>
+
+<h2>8. Trạng thái bắt buộc cho mọi màn hình</h2>
+<ul><li><b>Đang tải:</b> <code>loading.tsx</code> skeleton cùng bố cục. <b>Rỗng:</b> mô tả + nút bước tiếp theo. <b>Lỗi:</b> <code>error.tsx</code> có "Thử lại" và mã requestId. <b>Không có quyền:</b> giải thích vai trò cần có.</li>
+<li>Mọi nút gọi API có trạng thái loading + chống bấm đôi + thông báo thành công/lỗi (toast). Hành động không hoàn tác dùng hộp thoại xác nhận nêu rõ hậu quả.</li>
+<li>Thời gian hiển thị theo <code>Asia/Ho_Chi_Minh</code>, định dạng dd/MM/yyyy HH:mm; số dùng dấu phẩy thập phân kiểu Việt (7,9).</li></ul>
+
+<h2>9. Truy cập và responsive</h2>
+<ul><li>WCAG 2.1 AA: tương phản ≥4.5:1, focus rõ (outline brand 2px), nhãn cho mọi control, thứ tự tab hợp lý, <code>aria-live</code> cho toast và kết quả "Đang tính", bảng có <code>caption</code>/tiêu đề cột.</li>
+<li>Điểm dừng 375 / 768 / 1280 / 1536; không tràn chữ ngang, không khoảng trống lớn; bảng cuộn ngang có chỉ báo hoặc chuyển thẻ.</li></ul>
+</main></body></html>
