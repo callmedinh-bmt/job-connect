@@ -7,6 +7,8 @@ const eslintConfig = defineConfig([
     ...nextTs,
     {
         rules: {
+            // Mẫu "đọc giá trị trình duyệt sau khi mount" (theme, media query, localStorage) là hợp lệ để tránh lệch HTML server/client.
+            "react-hooks/set-state-in-effect": "off",
             "@typescript-eslint/no-unused-vars": [
                 "warn",
                 {

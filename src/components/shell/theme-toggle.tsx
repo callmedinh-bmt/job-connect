@@ -1,9 +1,9 @@
 "use client";
 
 import { Moon01, Sun } from "@untitledui/icons";
-import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { ButtonUtility } from "@/components/base/buttons/button-utility";
+import { useTheme } from "@/providers/theme";
 
 export function ThemeToggle() {
     const { resolvedTheme, setTheme } = useTheme();

@@ -133,7 +133,7 @@ function redistributeWeights(used: FitComponent[]): Partial<Record<FitComponent,
         return { key: k, floorVal, remainder: (FIT_WEIGHTS[k] * 100) % totalWeight };
     });
 
-    let remaining = 100 - items.reduce((sum, item) => sum + item.floorVal, 0);
+    const remaining = 100 - items.reduce((sum, item) => sum + item.floorVal, 0);
     const byRemainder = [...items].sort((a, b) => b.remainder - a.remainder);
     for (let i = 0; i < remaining; i++) {
         byRemainder[i].floorVal += 1;

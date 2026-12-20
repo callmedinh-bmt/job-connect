@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import { Toaster } from "@/components/shared/toast";
 import { RouteProvider } from "@/providers/router-provider";
 import { Theme } from "@/providers/theme";
+import { THEME_INIT_SCRIPT } from "@/providers/theme-script";
 import "@/styles/globals.css";
 import { cx } from "@/utils/cx";
 
@@ -29,6 +30,9 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="vi" suppressHydrationWarning>
+            <head>
+                <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+            </head>
             <body className={cx(inter.variable, "bg-primary antialiased")}>
                 <a
                     href="#main"

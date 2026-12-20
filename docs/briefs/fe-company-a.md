@@ -1,0 +1,12 @@
+Đọc docs/briefs/frontend-common.md trước (bắt buộc). Quota Claude đã hết nên bạn là Gemini; tuân thủ đúng brief. Đọc thêm src/components/challenge/** và src/components/student/** (nếu có) để giữ nhất quán, nhưng không sửa.
+
+# Việc: Doanh nghiệp - tổng quan, hồ sơ & xác minh, thành viên, báo cáo, thông báo (Operate)
+File được sửa/tạo: src/app/company/page.tsx, src/app/company/profile/page.tsx, src/app/company/members/page.tsx, src/app/company/reports/page.tsx, src/app/company/notifications/page.tsx, src/components/company/** (mới; thư mục con dashboard/, profile/, members/, reports/).
+Yêu cầu (PROMPT_TRIEN_KHAI.md 9.3):
+- /company: dùng dữ liệu getCompanyDashboard (src/modules/report/dashboards.ts, docs/API.md mục dashboards): phễu ứng tuyển so kỳ trước (FunnelCard + delta), đơn theo ngày 30 ngày (LineChartCard), bài chờ chấm, hạn công bố kết quả (cảnh báo màu + icon + chữ khi sắp/quá hạn 14 ngày, khóa đăng bài nếu trễ), so sánh hiệu quả giữa các bài toán (bảng/biểu đồ), danh sách việc cần xử lý kèm hạn và liên kết, lịch phỏng vấn sắp tới. Nếu công ty chưa được xác minh: banner rõ ràng + nút tới /company/profile; ẩn nút tạo bài.
+- /company/profile: thông tin công ty (tên, mã số thuế, lĩnh vực, quy mô, địa chỉ, website, giới thiệu, logo), form lưu qua /api/v1/company/profile; xác minh: mã số thuế, giấy phép (upload), người đại diện, gửi yêu cầu qua /api/v1/company/verification, trạng thái duyệt + lịch sử + lý do từ chối; xem trước hồ sơ công khai (link /companies/[slug]).
+- /company/members: danh sách thành viên với quyền OWNER/RECRUITER/REVIEWER, mời, đổi quyền, xóa (ConfirmDialog), chỉ OWNER được sửa. Route /api/v1/company/members.
+- /company/reports: báo cáo thời gian tuyển, tỷ lệ qua từng vòng (FunnelCard), phân bố điểm (HistogramCard), lọc theo khoảng ngày (URL), nút Xuất Excel (POST /api/v1/exports kind "report-term"/phù hợp, thăm dò trạng thái GET /api/v1/exports/[id] rồi tải) — làm một component ExportButton dùng lại trong src/components/shared/export-button.tsx (file mới bạn được tạo). Dùng getCompanyReport / /api/v1/reports/company.
+- /company/notifications: dùng NotificationList (src/components/notifications/notification-list.tsx do việc khác tạo song song; nếu chưa có khi bạn làm, tự tạo trang gọi component đó với import đúng đường dẫn đó và KHÔNG tự tạo file đó).
+
+Tiêu chí hoàn thành: pnpm typecheck và eslint các file của bạn không lỗi; mọi trang có đủ trạng thái loading/rỗng/lỗi; không dữ liệu giả. Kết quả trả về: tóm tắt file đã tạo + vấn đề còn lại (ngắn).

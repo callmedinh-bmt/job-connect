@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Link03 } from "@untitledui/icons";
+import { AuthBackdrop } from "@/components/auth/auth-backdrop";
 import { brand } from "@/config/brand";
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
@@ -33,6 +34,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
                 aria-hidden="true"
                 className="relative hidden overflow-hidden border-l border-secondary bg-gradient-to-br from-brand-50 via-primary to-brand-100 lg:flex lg:flex-col lg:justify-between lg:p-12 dark:from-brand-950 dark:via-primary dark:to-brand-900"
             >
+                <AuthBackdrop />
                 <div className="relative z-10 max-w-md">
                     <p className="text-display-xs font-semibold text-primary">
                         Kết nối sinh viên PTIT với doanh nghiệp qua bài toán thực tế

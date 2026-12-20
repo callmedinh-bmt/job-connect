@@ -1,0 +1,2 @@
+/** Script chạy trước khi vẽ để không nháy sáng/tối. Dùng ở Server Component (layout); khóa lưu phải khớp theme.tsx. */
+export const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("theme")||"system";var d=t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var c=document.documentElement.classList;c.remove("light-mode","dark-mode");c.add(d?"dark-mode":"light-mode")}catch(e){}})()`;
