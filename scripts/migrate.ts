@@ -18,6 +18,6 @@ async function main() {
 }
 
 main().catch((e) => {
-    console.error(JSON.stringify({ level: "ERROR", module: "migrate", message: String(e?.message ?? e) }));
+    console.error(JSON.stringify({ level: "ERROR", module: "migrate", message: String(e?.message ?? e), cause: String(e?.cause?.message ?? e?.cause ?? "") }));
     process.exit(1);
 });
