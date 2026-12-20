@@ -89,13 +89,16 @@ export function verifyFileToken(secret: string, token: string): { key: string; f
 
 export class S3StorageDriver implements StorageDriver {
     private readonly client: S3Client;
-    constructor(private readonly bucket: string, opts: { endpoint?: string; region?: string; accessKeyId: string; secretAccessKey: string }) {
-        this.client = new S3Client({
-            region: opts.region || "us-east-1",
-            endpoint: opts.endpoint || undefined,
-            forcePathStyle: Boolean(opts.endpoint),
-            credentials: { accessKeyId: opts.accessKeyId, secretAccessKey: opts.secretAccessKey },
-        });
+    /** Client chỉ dùng để ký URL: endpoint công khai mà trình duyệt truy cập được (khác endpoint nội bộ giữa các container). */
+    private readonly signer: S3Client;
+    constructor(
+        private readonly bucket: string,
+        opts: { endpoint?: string; publicEndpoint?: string; region?: string; accessKeyId: string; secretAccessKey: string },
+    ) {
+        const base = { region: opts.region || "us-east-1", credentials: { accessKeyId: opts.accessKeyId, secretAccessKey: opts.secretAccessKey } };
+        this.client = new S3Client({ ...base, endpoint: opts.endpoint || undefined, forcePathStyle: Boolean(opts.endpoint) });
+        const signEndpoint = opts.publicEndpoint || opts.endpoint;
+        this.signer = signEndpoint === opts.endpoint ? this.client : new S3Client({ ...base, endpoint: signEndpoint, forcePathStyle: true });
     }
 
     async put(key: string, data: Buffer, mime: string): Promise<void> {
@@ -127,7 +130,7 @@ export class S3StorageDriver implements StorageDriver {
 
     async signedUrl(key: string, fileName: string, ttlSeconds: number): Promise<string> {
         return getSignedUrl(
-            this.client,
+            this.signer,
             new GetObjectCommand({
                 Bucket: this.bucket,
                 Key: safeKey(key),
@@ -149,7 +152,7 @@ export function getStorage(): StorageDriver {
             throw new Error("STORAGE_DRIVER=s3 cần S3_BUCKET, S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY");
         }
         g.__storage = new S3StorageDriver(e.S3_BUCKET, {
-            endpoint: e.S3_ENDPOINT, region: e.S3_REGION, accessKeyId: e.S3_ACCESS_KEY_ID, secretAccessKey: e.S3_SECRET_ACCESS_KEY,
+            endpoint: e.S3_ENDPOINT, publicEndpoint: e.S3_PUBLIC_ENDPOINT, region: e.S3_REGION, accessKeyId: e.S3_ACCESS_KEY_ID, secretAccessKey: e.S3_SECRET_ACCESS_KEY,
         });
     } else {
         g.__storage = new LocalStorageDriver(e.STORAGE_LOCAL_DIR ?? "./storage", e.FILE_SIGN_SECRET ?? "", e.APP_URL ?? "");
