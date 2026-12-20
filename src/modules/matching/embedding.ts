@@ -97,7 +97,7 @@ export class Embedder implements TextEmbedder {
     }
 
     private async initPipeline(): Promise<FeatureExtractionPipeline> {
-        const cacheDir = path.resolve(process.env.MODEL_CACHE_DIR ?? "./.cache/models");
+        const cacheDir = path.resolve(/*turbopackIgnore: true*/ process.env.MODEL_CACHE_DIR ?? "./.cache/models");
         const allowDownload = process.env.HF_HUB_OFFLINE !== "1" && process.env.MODEL_DOWNLOAD === "1";
 
         env.cacheDir = cacheDir;

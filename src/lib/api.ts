@@ -30,6 +30,26 @@ interface RouteOpts<TBody, TQuery> {
     status?: number;
 }
 
+/**
+ * Chống CSRF cho thao tác ghi: cookie phiên là SameSite=Lax nên thêm một lớp kiểm tra Origin/Sec-Fetch-Site.
+ * Yêu cầu không có Origin (gọi từ server, công cụ) không phải do trình duyệt khởi tạo nên được chấp nhận.
+ */
+async function assertSameOrigin(req: Request): Promise<void> {
+    if (["GET", "HEAD", "OPTIONS"].includes(req.method)) return;
+    const h = await headers();
+    if (h.get("sec-fetch-site") === "cross-site") throw new AppError("FORBIDDEN", "Yêu cầu từ trang web khác không được chấp nhận");
+    const origin = h.get("origin");
+    if (!origin) return;
+    const host = h.get("x-forwarded-host") ?? h.get("host");
+    let originHost: string;
+    try {
+        originHost = new URL(origin).host;
+    } catch {
+        throw new AppError("FORBIDDEN", "Nguồn yêu cầu không hợp lệ");
+    }
+    if (originHost !== host) throw new AppError("FORBIDDEN", "Yêu cầu từ trang web khác không được chấp nhận");
+}
+
 export function errorBody(code: string, message: string, requestId: string, fields?: Record<string, string>) {
     return { error: { code, message, ...(fields ? { fields } : {}), requestId } };
 }
@@ -52,6 +72,7 @@ export function route<TBody = unknown, TQuery = unknown, TOut = unknown>(
         const requestId = (await headers()).get("x-request-id") ?? newId();
         const started = Date.now();
         try {
+            await assertSameOrigin(req);
             const actor = opts.public ? ({ id: "", name: "", email: "", role: "STUDENT", memberships: [], studentId: null, requestId } as Actor) : await requireActor(opts.roles, requestId);
             if (opts.limit) {
                 const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";

@@ -26,16 +26,16 @@ function applyTheme(theme: Theme): "light" | "dark" {
 }
 
 export function Theme({ children }: { children: React.ReactNode }) {
-    const [theme, setThemeState] = useState<Theme>("system");
+    const [theme, setThemeState] = useState<Theme>("light");
     const [resolvedTheme, setResolved] = useState<"light" | "dark">("light");
 
     useEffect(() => {
-        const stored = (localStorage.getItem(STORAGE_KEY) as Theme | null) ?? "system";
+        const stored = (localStorage.getItem(STORAGE_KEY) as Theme | null) ?? "light";
         setThemeState(stored);
         setResolved(applyTheme(stored));
         const media = window.matchMedia("(prefers-color-scheme: dark)");
         const onChange = () => {
-            const current = (localStorage.getItem(STORAGE_KEY) as Theme | null) ?? "system";
+            const current = (localStorage.getItem(STORAGE_KEY) as Theme | null) ?? "light";
             if (current === "system") setResolved(applyTheme("system"));
         };
         media.addEventListener("change", onChange);

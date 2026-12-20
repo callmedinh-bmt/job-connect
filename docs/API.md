@@ -66,6 +66,7 @@ Phân trang con trỏ (cursor) trả `{ "items": [...], "nextCursor": string | n
 | GET | `/api/v1/school/monitoring` | `SCHOOL` | Query: `view?` (`active` \| `overdue`), `status?`, `q?`, `cursor?`, `limit?` | `Page<ActiveChallenge \| OverdueChallenge>` |
 | GET | `/api/v1/school/appeals` | `SCHOOL` | Query: `status?`, `challengeId?`, `cursor?`, `limit?` | `Page<Appeal>` |
 | GET | `/api/v1/school/appeals/[id]` | `SCHOOL` | — | Chi tiết phúc tra + điểm chấm + nhận xét |
+| POST | `/api/v1/school/appeals/[id]/request-reply` | `SCHOOL` | — | Nhắc doanh nghiệp trả lời phúc tra (không có body) |
 | POST | `/api/v1/school/appeals/[id]/resolve` | `SCHOOL` | Body: `{ decision: "UPHELD" \| "ADJUSTED", resolution }` | `{ resolved: true }` |
 | GET | `/api/v1/school/reports` | `SCHOOL` | Query: `status?`, `challengeId?`, `cursor?`, `limit?` | `Page<ViolationReport>` |
 | POST | `/api/v1/school/reports` | `STUDENT`, `COMPANY` | Body: `{ challengeId, reason }` | `{ id }` (`201`) |
@@ -174,3 +175,77 @@ Phân trang con trỏ (cursor) trả `{ "items": [...], "nextCursor": string | n
 | GET | `/api/v1/dashboards/school` | `SCHOOL` | — | Hàng chờ duyệt kèm thời gian chờ, SV theo khoa, tỷ lệ tuyển (kèm kỳ trước 30 ngày), DN trễ kết quả, xu hướng 6 tháng, kỹ năng được cần nhiều |
 | GET | `/api/v1/reports/company` | `COMPANY` | Query: `from?`, `to?`, `companyId?` | Thời gian tuyển, tỷ lệ qua từng vòng, phân bố điểm |
 | GET | `/api/v1/reports/school` | `SCHOOL` | Query: `term?`, `facultyId?`, `majorId?`, `companyId?` | Tổng quan + theo khoa, ngành, doanh nghiệp + phân bố điểm |
+
+---
+
+## Đăng nhập và đăng ký (`/api/auth`, `/api/v1/auth`)
+
+| Method | Path | Vai trò | Query / Body | Kết quả |
+|---|---|---|---|---|
+| POST | `/api/v1/auth/register` | Công khai (giới hạn 5 lần/phút theo IP) | Body: `{ name, email, password (8-128), role: "STUDENT" \| "COMPANY", companyName? }` (`companyName` bắt buộc khi `COMPANY`) | Người dùng mới (`201`); gửi email xác minh |
+| GET, POST | `/api/auth/*` | Công khai | Better Auth: `sign-in/email`, `sign-out`, `verify-email`, `request-password-reset`, `reset-password`, `get-session`... | Theo Better Auth; không bọc `{ data }` |
+
+Đăng nhập cần email đã xác minh. Cookie phiên `HttpOnly`, `SameSite=Lax`, `Secure` ở production. Tài khoản `SCHOOL` không đăng ký công khai (xem README).
+
+## Sức khỏe (`/api/health`, `/api/v1/health`)
+
+| Method | Path | Vai trò | Query / Body | Kết quả |
+|---|---|---|---|---|
+| GET | `/api/health`, `/api/v1/health` | Công khai | — | `{ status: "ok" \| "degraded" \| "error", db, redis, time }` (không bọc `data`; 200 khi PostgreSQL ổn, 503 khi PostgreSQL lỗi; Redis lỗi thì `degraded`) |
+
+## Sinh viên (`/api/v1/student`)
+
+| Method | Path | Vai trò | Query / Body | Kết quả |
+|---|---|---|---|---|
+| GET | `/api/v1/student/profile` | `STUDENT` | Query: `preview=company` (xem hồ sơ như doanh nghiệp thấy) | Hồ sơ, kỹ năng, dự án, % hoàn thiện |
+| PATCH | `/api/v1/student/profile` | `STUDENT` | Body (ít nhất 1 trường): `name?, schoolId?, facultyId?, majorId?, studentCode?, yearOfStudy? (1-8), gpa? (0-4), phone?, headline?, bio?, goal?, hoursPerWeek? (0-80), preferredLocation?, openToRemote?, githubUrl?, linkedinUrl?` (link chỉ `https`) | Hồ sơ đã cập nhật |
+| GET | `/api/v1/student/skills` | `STUDENT` | — | Danh sách kỹ năng của sinh viên |
+| POST | `/api/v1/student/skills` | `STUDENT` | Body: `{ skillId, level (1-5), evidenceUrl? }` | Kỹ năng (`201`) |
+| PATCH | `/api/v1/student/skills/[id]` | `STUDENT` | Body: `{ level?, evidenceUrl? }` | Kỹ năng đã cập nhật |
+| DELETE | `/api/v1/student/skills/[id]` | `STUDENT` | — | Kết quả xóa |
+| GET | `/api/v1/student/projects` | `STUDENT` | — | Dự án, chứng chỉ, kinh nghiệm |
+| POST | `/api/v1/student/projects` | `STUDENT` | Body: `{ kind? (PROJECT\|CERTIFICATE\|EXPERIENCE), title, description?, url?, issuer?, skillIds?, startedAt?, endedAt? }` | Bản ghi mới (`201`) |
+| PATCH | `/api/v1/student/projects/[id]` | `STUDENT` | Body: như trên, mọi trường tùy chọn (ít nhất 1) | Bản ghi đã cập nhật |
+| DELETE | `/api/v1/student/projects/[id]` | `STUDENT` | — | Kết quả xóa |
+| GET | `/api/v1/student/cvs` | `STUDENT` | — | Danh sách CV |
+| POST | `/api/v1/student/cvs` | `STUDENT` | `multipart/form-data`: `file` (≤ 20 MB), `label?` | CV mới (`201`) |
+| PATCH | `/api/v1/student/cvs/[id]` | `STUDENT` | Body: `{ label?, isDefault? }` | CV đã cập nhật |
+| DELETE | `/api/v1/student/cvs/[id]` | `STUDENT` | — | Kết quả xóa |
+| GET | `/api/v1/student/settings` | `STUDENT` | — | Cài đặt tài khoản (chia sẻ kết quả bài trước, hiển thị điểm AI) |
+| PATCH | `/api/v1/student/settings` | `STUDENT` | Body: `{ shareResultsEnabled?, aiScoreVisible?, termsVersion? }` (ít nhất 1 tùy chọn) | Cài đặt đã cập nhật |
+| GET | `/api/v1/student/data` | `STUDENT` | — | Xuất dữ liệu cá nhân |
+| DELETE | `/api/v1/student/data` | `STUDENT` | — | Xóa dữ liệu cá nhân |
+
+## Doanh nghiệp (`/api/v1/company`)
+
+| Method | Path | Vai trò | Query / Body | Kết quả |
+|---|---|---|---|---|
+| GET | `/api/v1/company/profile` | Công khai nếu có `slug` hoặc `id`; `COMPANY` nếu không | Query: `slug?`, `id?` | Hồ sơ công khai của doanh nghiệp, hoặc hồ sơ của doanh nghiệp mình |
+| PATCH | `/api/v1/company/profile` | `COMPANY` | Body (ít nhất 1): `name?, description?, industry?, size?, address?, website?, logoUrl?, taxCode?, representative?` | Hồ sơ đã cập nhật |
+| GET | `/api/v1/company/verification` | `COMPANY` | — | `{ status, verifications }` |
+| POST | `/api/v1/company/verification` | `COMPANY` | Body: `{ licenseFileKey, licenseFileName, taxCode?, representative?, note? }` (hoặc `verificationId`) | Yêu cầu xác minh (`201`) |
+| GET | `/api/v1/company/members` | `COMPANY` | — | Thành viên |
+| POST | `/api/v1/company/members` | `COMPANY` | Body: `{ email, role? (OWNER\|RECRUITER\|REVIEWER, mặc định RECRUITER) }` | Thành viên (`201`) |
+| PATCH | `/api/v1/company/members` | `COMPANY` | Body: `{ userId, role }` | Thành viên đã cập nhật |
+| DELETE | `/api/v1/company/members` | `COMPANY` | Query: `userId` | Kết quả xóa |
+
+Quyền thao tác theo `OWNER`/`RECRUITER`/`REVIEWER` được kiểm ở `src/modules/company/policy.ts`.
+
+## Tệp (`/api/v1/uploads`, `/api/v1/files`)
+
+| Method | Path | Vai trò | Query / Body | Kết quả |
+|---|---|---|---|---|
+| POST | `/api/v1/uploads` | Đã đăng nhập (quyền theo `kind` ở service) | `multipart/form-data`: `kind` (`cv` \| `challenge-attachment` \| `submission` \| `license`), `file` (≤ 20 MB; pdf, docx, doc, zip, png, jpg, txt, md; kiểm theo nội dung), `parentId?`, `label?`, `submissionKind?` (`REPORT`\|`SOURCE`\|`OTHER`) | Thông tin tệp đã lưu (`201`) |
+| GET | `/api/v1/files/sign` | Công khai (kiểm quyền theo người đăng nhập trong service) | Query: `kind` (`cv` \| `challenge-attachment` \| `attachment` \| `submission` \| `license`), `id` | Đường dẫn tải có ký và có hạn |
+| GET | `/api/v1/files/[token]` | Công khai (token đã ký) | — | Luồng tệp (`Content-Disposition: attachment`, `nosniff`); token sai hoặc hết hạn → `403` |
+
+## AI so khớp (`/api/v1/matching`)
+
+Điểm 0-100, luôn kèm nhãn "AI gợi ý". AI không tự loại hay tự chọn ứng viên.
+
+| Method | Path | Vai trò | Query / Body | Kết quả |
+|---|---|---|---|---|
+| GET | `/api/v1/matching/recommendations` | `STUDENT` (60 lần/phút) | Query: `limit?` (1-50, mặc định 10) | Bài toán gợi ý kèm điểm phù hợp |
+| GET | `/api/v1/matching/explain` | `STUDENT`, `COMPANY`, `SCHOOL` (120 lần/phút) | Query: `challengeId`, `studentId?` (doanh nghiệp/nhà trường truyền; sinh viên chỉ xem điểm của mình) | Giải thích: điểm thành phần, kỹ năng khớp/thiếu, việc nên làm; doanh nghiệp thêm thành phần điểm tiềm năng |
+| POST | `/api/v1/matching/feedback` | `STUDENT`, `COMPANY`, `SCHOOL` (20 lần/phút) | Body: `{ challengeId, studentId?, message (10-2000 ký tự) }` | Báo điểm chưa đúng, gửi nhà trường (`201`) |
+| GET | `/api/v1/matching/distribution` | `COMPANY` (60 lần/phút) | Query: `challengeId` | Phân bố điểm của ứng viên trong bài toán của doanh nghiệp |

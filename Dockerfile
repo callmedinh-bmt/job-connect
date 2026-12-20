@@ -17,7 +17,9 @@ RUN pnpm install --frozen-lockfile
 # chạy độc lập với phần dependency đã được Next.js standalone trace.
 FROM base AS migrator
 WORKDIR /opt/migrator
-RUN pnpm init && pnpm add tsx@4.23.16 drizzle-orm@0.45.4 pg@8.23.1
+# Không dùng `pnpm init` (nó ghi packageManager phiên bản mới nhất làm corepack tải pnpm khác) và cho phép build script của esbuild.
+COPY pnpm-workspace.yaml ./
+RUN printf '{"name":"migrator","private":true}' > package.json && pnpm add tsx@4.23.16 drizzle-orm@0.45.4 pg@8.23.1
 
 FROM base AS builder
 WORKDIR /app

@@ -1,0 +1,230 @@
+ Image jobconnect-worker Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 939B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile.worker
+#2 transferring dockerfile: 1.74kB done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/node:24-slim
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context:
+#4 transferring context: 249B done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [base 1/2] FROM docker.io/library/node:24-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#6 resolve docker.io/library/node:24-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 0.1s done
+#6 CACHED
+
+#5 [internal] load build context
+#5 transferring context: 5.17MB 0.4s done
+#5 DONE 0.5s
+
+#7 [base 2/2] RUN corepack enable && corepack prepare pnpm@11 --activate
+#7 0.812 Preparing pnpm@11 for immediate activation...
+#7 DONE 1.5s
+
+#8 [model-builder 1/6] WORKDIR /app
+#8 DONE 0.2s
+
+#9 [deps 2/3] COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+#9 DONE 0.2s
+
+#10 [runner  2/10] RUN groupadd --system --gid 1001 nodejs     && useradd --system --uid 1001 --gid nodejs --create-home worker
+#10 0.517 useradd warning: worker's uid 1001 is greater than SYS_UID_MAX 999
+#10 DONE 0.6s
+
+#11 [deps 3/3] RUN pnpm install --frozen-lockfile
+#11 0.964 ? Verifying lockfile against supply-chain policies (897 entries)...
+#11 0.994 Lockfile is up to date, resolution step is skipped
+#11 1.086 Progress: resolved 1, reused 0, downloaded 0, added 0
+#11 1.116 Packages: +722
+#11 1.116 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+#11 1.459 Packages are hard linked from the content-addressable store to the virtual store.
+#11 1.459   Content-addressable store is at: /pnpm/store/v11
+#11 1.459   Virtual store is at:             node_modules/.pnpm
+#11 1.900 Update available! 11.29.1 → 12.30.1.
+#11 1.900 Changelog: https://pnpm.io/v/12.30.1
+#11 1.900 To update, run: curl -fsSL https://get.pnpm.io/install.sh | sh -
+#11 2.087 Progress: resolved 722, reused 0, downloaded 94, added 94
+#11 3.089 Progress: resolved 722, reused 0, downloaded 193, added 193
+#11 4.092 Progress: resolved 722, reused 0, downloaded 337, added 337
+#11 5.102 Progress: resolved 722, reused 0, downloaded 486, added 486
+#11 6.105 Progress: resolved 722, reused 0, downloaded 684, added 684
+#11 7.327 Progress: resolved 722, reused 0, downloaded 717, added 717
+#11 7.498 ✓ Lockfile passes supply-chain policies (897 entries in 6.5s)
+#11 8.328 Progress: resolved 722, reused 0, downloaded 718, added 718
+#11 9.328 Progress: resolved 722, reused 0, downloaded 719, added 719
+#11 12.18 Progress: resolved 722, reused 0, downloaded 720, added 719
+#11 13.18 Progress: resolved 722, reused 0, downloaded 721, added 721
+#11 14.60 Progress: resolved 722, reused 0, downloaded 722, added 721
+#11 14.67 Progress: resolved 722, reused 0, downloaded 722, added 722, done
+#11 14.87 .../node_modules/onnxruntime-node postinstall$ node ./script/install
+#11 14.87 .../node_modules/protobufjs postinstall$ node scripts/postinstall
+#11 14.95 .../esbuild@0.18.20/node_modules/esbuild postinstall$ node install.js
+#11 14.95 .../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+#11 14.95 .../esbuild@0.25.12/node_modules/esbuild postinstall$ node install.js
+#11 15.00 .../node_modules/protobufjs postinstall: Done
+#11 15.01 .../esbuild@0.18.20/node_modules/esbuild postinstall: Done
+#11 15.03 .../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+#11 15.04 .../esbuild@0.25.12/node_modules/esbuild postinstall: Done
+#11 15.06 .../node_modules/msgpackr-extract install$ node-gyp-build-optional-packages
+#11 15.14 .../node_modules/msgpackr-extract install: Done
+#11 15.75 .../node_modules/onnxruntime-node postinstall: Downloading https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime.gpu.linux/1.30.0/microsoft.ml.onnxruntime.gpu.linux.1.30.0.nupkg
+#11 30.57 .../node_modules/onnxruntime-node postinstall: Extracting runtimes/linux-x64/native/libonnxruntime_providers_cuda.so to /app/node_modules/.pnpm/onnxruntime-node@1.30.0/node_modules/onnxruntime-node/bin/napi-v6/linux/x64/libonnxruntime_providers_cuda.so
+#11 31.59 .../node_modules/onnxruntime-node postinstall: Extracting runtimes/linux-x64/native/libonnxruntime_providers_shared.so to /app/node_modules/.pnpm/onnxruntime-node@1.30.0/node_modules/onnxruntime-node/bin/napi-v6/linux/x64/libonnxruntime_providers_shared.so
+#11 31.59 .../node_modules/onnxruntime-node postinstall: Extracting runtimes/linux-x64/native/libonnxruntime_providers_tensorrt.so to /app/node_modules/.pnpm/onnxruntime-node@1.30.0/node_modules/onnxruntime-node/bin/napi-v6/linux/x64/libonnxruntime_providers_tensorrt.so
+#11 31.65 .../node_modules/onnxruntime-node postinstall: Done
+#11 33.29 
+#11 33.29 dependencies:
+#11 33.29 + @aws-sdk/client-s3 3.1194.0
+#11 33.29 + @aws-sdk/s3-request-presigner 3.1194.0
+#11 33.29 + @huggingface/transformers 4.3.2
+#11 33.29 + @internationalized/date 3.12.4
+#11 33.29 + @react-aria/utils 3.34.1
+#11 33.29 + @react-stately/utils 3.12.1
+#11 33.29 + @react-three/fiber 9.8.2
+#11 33.29 + @tailwindcss/postcss 4.3.5
+#11 33.29 + @tailwindcss/typography 0.5.20
+#11 33.29 + @untitledui/file-icons 0.0.9
+#11 33.29 + @untitledui/icons 0.0.23
+#11 33.29 + better-auth 1.7.31
+#11 33.29 + bullmq 6.9.0
+#11 33.29 + drizzle-orm 0.45.4
+#11 33.29 + embla-carousel-react 8.6.0
+#11 33.29 + exceljs 4.4.0
+#11 33.29 + file-type 22.4.0
+#11 33.29 + input-otp 1.5.0
+#11 33.29 + ioredis 6.2.0
+#11 33.29 + motion 13.5.1
+#11 33.29 + next 16.5.3
+#11 33.29 + next-themes 0.4.6
+#11 33.29 + nodemailer 10.6.8
+#11 33.29 + pg 8.23.1
+#11 33.29 + pgvector 0.3.1
+#11 33.29 + pino 10.4.0
+#11 33.29 + qr-code-styling 1.9.2
+#11 33.29 + react 19.3.1
+#11 33.29 + react-aria 3.54.0
+#11 33.29 + react-aria-components 1.23.0
+#11 33.29 + react-dom 19.3.1
+#11 33.29 + react-hotkeys-hook 5.4.0
+#11 33.29 + react-stately 3.52.0
+#11 33.29 + recharts 3.11.3
+#11 33.29 + sanitize-html 2.19.0
+#11 33.29 + server-only 0.0.1
+#11 33.29 + tailwind-merge 3.7.3
+#11 33.29 + tailwindcss 4.3.5
+#11 33.29 + tailwindcss-animate 1.0.7
+#11 33.29 + tailwindcss-react-aria-components 2.2.0
+#11 33.29 + three 0.187.0
+#11 33.29 + uuid 14.0.3
+#11 33.29 + zod 4.6.7
+#11 33.29 
+#11 33.29 devDependencies:
+#11 33.29 + @eslint/eslintrc 3.3.7
+#11 33.29 + @playwright/test 1.66.1
+#11 33.29 + @trivago/prettier-plugin-sort-imports 6.1.2
+#11 33.29 + @types/node 26.6.12
+#11 33.29 + @types/nodemailer 8.0.2
+#11 33.29 + @types/pg 8.23.1
+#11 33.29 + @types/react 19.3.4
+#11 33.29 + @types/react-dom 19.3.0
+#11 33.29 + @types/sanitize-html 2.16.2
+#11 33.29 + @types/three 0.187.0
+#11 33.29 + @types/uuid 11.0.0
+#11 33.29 + @vitest/coverage-v8 5.1.2
+#11 33.29 + dotenv 18.0.10
+#11 33.29 + drizzle-kit 0.31.11
+#11 33.29 + eslint 10.17.0
+#11 33.29 + eslint-config-next 16.5.3
+#11 33.29 + fast-check 5.0.1
+#11 33.29 + postcss 8.5.35
+#11 33.29 + postcss-loader 8.2.2
+#11 33.29 + prettier 3.10.3
+#11 33.29 + prettier-plugin-tailwindcss 0.8.1
+#11 33.29 + tsx 4.23.16
+#11 33.29 + typescript 6.0.3
+#11 33.29 + vitest 5.1.2
+#11 33.29 
+#11 33.41 Done in 33s using pnpm v11.29.1
+#11 DONE 33.7s
+
+#12 [runner  3/10] COPY --from=deps --chown=worker:nodejs /app/node_modules ./node_modules
+#12 ...
+
+#13 [model-builder 2/6] COPY --from=deps /app/node_modules ./node_modules
+#13 DONE 6.4s
+
+#12 [runner  3/10] COPY --from=deps --chown=worker:nodejs /app/node_modules ./node_modules
+#12 DONE 6.4s
+
+#14 [model-builder 3/6] COPY package.json tsconfig.json ./
+#14 DONE 0.6s
+
+#15 [model-builder 4/6] COPY src/lib/logger.ts ./src/lib/logger.ts
+#15 DONE 0.1s
+
+#16 [model-builder 5/6] COPY scripts/download-model.ts ./scripts/download-model.ts
+#16 DONE 0.1s
+
+#17 [model-builder 6/6] RUN mkdir -p /models && pnpm exec tsx scripts/download-model.ts
+#17 1.504 ? Verifying lockfile against supply-chain policies (897 entries)...
+#17 1.524 Lockfile is up to date, resolution step is skipped
+#17 1.683 Already up to date
+#17 2.538 Update available! 11.29.1 → 12.30.1.
+#17 2.538 Changelog: https://pnpm.io/v/12.30.1
+#17 2.538 To update, run: curl -fsSL https://get.pnpm.io/install.sh | sh -
+#17 6.630 ✓ Lockfile passes supply-chain policies (897 entries in 5.1s)
+#17 6.808 
+#17 6.883 [ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: esbuild@0.18.20, esbuild@0.25.12, esbuild@0.28.2, msgpackr-extract@3.0.7, onnxruntime-node@1.30.0, protobufjs@7.6.6
+#17 6.883 
+#17 6.883 Run "pnpm approve-builds" to pick which dependencies should be allowed to run scripts.
+#17 6.983 [WARN] The install that runs before scripts failed, so your node_modules may be out of sync with your lockfile. Set "verifyDepsBeforeRun: false" to skip this install.
+#17 7.620 {"level":"INFO","time":"2026-12-20T13:01:38.202Z","app":"jobconnect","module":"download-model","model":"Xenova/multilingual-e5-small","cacheDir":"/models","msg":"downloading embedding model"}
+#17 37.99 {"level":"INFO","time":"2026-12-20T13:02:08.564Z","app":"jobconnect","module":"download-model","model":"Xenova/multilingual-e5-small","cacheDir":"/models","sizeBytes":487352364,"sizeMb":464.78,"ms":30362,"msg":"model download completed"}
+#17 DONE 38.2s
+
+#18 [runner  4/10] COPY --from=model-builder --chown=worker:nodejs /models /models
+#18 DONE 0.7s
+
+#19 [runner  5/10] COPY --chown=worker:nodejs package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json drizzle.config.ts ./
+#19 DONE 0.2s
+
+#20 [runner  6/10] COPY --chown=worker:nodejs src ./src
+#20 DONE 0.2s
+
+#21 [runner  7/10] COPY --chown=worker:nodejs scripts ./scripts
+#21 DONE 0.1s
+
+#22 [runner  8/10] COPY --chown=worker:nodejs drizzle ./drizzle
+#22 DONE 0.1s
+
+#23 [runner  9/10] COPY --chown=worker:nodejs docker/entrypoint-worker.sh ./docker/entrypoint-worker.sh
+#23 DONE 0.1s
+
+#24 [runner 10/10] RUN chmod +x /app/docker/entrypoint-worker.sh     && mkdir -p /app/storage     && chown -R worker:nodejs /app/storage /models
+#24 DONE 0.4s
+
+#25 exporting to image
+#25 exporting layers
+#25 exporting layers 37.6s done
+#25 exporting manifest sha256:ab62480825d0e327386dc990945497aa6033e7a3980c361464134b770bd73e89 0.0s done
+#25 exporting config sha256:463a92c6437908c1b8e9ff8f7a1768160701823797c2fce648ef11dff24490be 0.0s done
+#25 exporting attestation manifest sha256:f33866792784dfd6f3be8ec761d491ffabfb6d0dee0ccc442bde05c939564ebf 0.0s done
+#25 exporting manifest list sha256:ff1c30d1134454263283da7dba18bd77230b6a5a116fdb4f8dff5e22fc0f1668
+#25 exporting manifest list sha256:ff1c30d1134454263283da7dba18bd77230b6a5a116fdb4f8dff5e22fc0f1668 0.0s done
+#25 naming to docker.io/library/jobconnect-worker:latest done
+#25 unpacking to docker.io/library/jobconnect-worker:latest
+#25 unpacking to docker.io/library/jobconnect-worker:latest 12.2s done
+#25 DONE 50.0s
+
+#26 resolving provenance for metadata file
+#26 DONE 0.0s
+ Image jobconnect-worker Built 
