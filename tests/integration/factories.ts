@@ -80,6 +80,7 @@ export async function makeChallenge(o: MakeChallengeOpts) {
         workStartsAt: o.workStartsAt === undefined ? new Date(now + 72 * HOUR) : o.workStartsAt,
         submitDeadline: o.submitDeadline === undefined ? new Date(now + 240 * HOUR) : o.submitDeadline,
         resultsDueAt: o.resultsDueAt ?? null,
+        cancelReason: status === "CANCELLED" ? "Bài toán bị hủy trong dữ liệu test" : null,
         gpaFilterEnabled: o.gpaFilter != null, minGpa: o.gpaFilter != null ? String(o.gpaFilter) : null,
     }).returning();
     const crit = o.criteria ?? [{ name: "Chất lượng mã", weight: 40 }, { name: "Đúng yêu cầu", weight: 30 }, { name: "Kiến trúc", weight: 20 }, { name: "Báo cáo", weight: 10 }];
