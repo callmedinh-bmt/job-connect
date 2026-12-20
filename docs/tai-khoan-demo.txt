@@ -1,0 +1,249 @@
+TAI KHOAN DEMO - JobConnect (chi dung o moi truong dev)
+URL: http://localhost:3000
+Mat khau cua TAT CA tai khoan duoi day: Demo@12345
+Dinh dang moi dong: email | mat khau | ho ten
+
+=== TAI KHOAN CHINH (nen dung truoc) ===
+Sinh vien   : student.demo@ptit.example | Demo@12345
+Doanh nghiep: company.demo@ptit.example | Demo@12345  (OWNER cong ty Giai phap Nam Phong)
+Nha truong  : school.demo@ptit.example  | Demo@12345
+
+=== NHA TRUONG (6) ===
+school.demo@ptit.example                       Demo@12345   Phạm Thu Hà
+phong.dtth@ptit.example                        Demo@12345   Nguyễn Văn Khoa
+phong.ctsv@ptit.example                        Demo@12345   Lê Quang Huy
+phong.khcn@ptit.example                        Demo@12345   Trần Thị Mai
+khoa.cntt@ptit.example                         Demo@12345   Đỗ Hữu Phước
+trung-tam.vl@ptit.example                      Demo@12345   Vũ Ngọc Anh
+
+=== DOANH NGHIEP (130 tai khoan, 48 cong ty) ===
+company.demo@ptit.example                      Demo@12345   Lê Hoài Nam   [OWNER - Công ty TNHH Giải pháp Nam Phong - VERIFIED]
+tuyendung@namphong-tech.example                Demo@12345   Trần Minh Khôi   [RECRUITER - Công ty TNHH Giải pháp Nam Phong - VERIFIED]
+ky-thuat@namphong-tech.example                 Demo@12345   Hoàng Anh Dũng   [REVIEWER - Công ty TNHH Giải pháp Nam Phong - VERIFIED]
+owner@haidang-digital.example                  Demo@12345   Lý Đức Lâm   [OWNER - Công ty CP Công nghệ Hải Đăng - VERIFIED]
+tuyendung@haidang-digital.example              Demo@12345   Trương Thị Quỳnh   [RECRUITER - Công ty CP Công nghệ Hải Đăng - VERIFIED]
+ky-thuat@haidang-digital.example               Demo@12345   Phan Quang Khôi   [REVIEWER - Công ty CP Công nghệ Hải Đăng - VERIFIED]
+owner@vanxuan-data.example                     Demo@12345   Phan Minh Khôi   [OWNER - Công ty TNHH Vạn Xuân Data - VERIFIED]
+tuyendung@vanxuan-data.example                 Demo@12345   Lê Văn Phong   [RECRUITER - Công ty TNHH Vạn Xuân Data - VERIFIED]
+ky-thuat@vanxuan-data.example                  Demo@12345   Phạm Đức Nam   [REVIEWER - Công ty TNHH Vạn Xuân Data - VERIFIED]
+owner@lamson-logistics.example                 Demo@12345   Bùi Công Nam   [OWNER - Công ty CP Lam Sơn Logistics - VERIFIED]
+tuyendung@lamson-logistics.example             Demo@12345   Phạm Văn Khôi   [RECRUITER - Công ty CP Lam Sơn Logistics - VERIFIED]
+ky-thuat@lamson-logistics.example              Demo@12345   Phạm Văn Lâm   [REVIEWER - Công ty CP Lam Sơn Logistics - VERIFIED]
+owner@kimcuong-sec.example                     Demo@12345   Nguyễn Đức Lâm   [OWNER - Công ty TNHH An ninh mạng Kim Cương - VERIFIED]
+tuyendung@kimcuong-sec.example                 Demo@12345   Đỗ Thùy Nhung   [RECRUITER - Công ty TNHH An ninh mạng Kim Cương - VERIFIED]
+ky-thuat@kimcuong-sec.example                  Demo@12345   Vũ Tuấn Hiếu   [REVIEWER - Công ty TNHH An ninh mạng Kim Cương - VERIFIED]
+owner@binhminh-ai.example                      Demo@12345   Nguyễn Ngọc Yến   [OWNER - Công ty TNHH Bình Minh AI Lab - VERIFIED]
+tuyendung@binhminh-ai.example                  Demo@12345   Bùi Hà My   [RECRUITER - Công ty TNHH Bình Minh AI Lab - VERIFIED]
+ky-thuat@binhminh-ai.example                   Demo@12345   Lê Đức Trung   [REVIEWER - Công ty TNHH Bình Minh AI Lab - VERIFIED]
+owner@moclan-edu.example                       Demo@12345   Đặng Mai Chi   [OWNER - Công ty CP Mộc Lan EduTech - VERIFIED]
+tuyendung@moclan-edu.example                   Demo@12345   Đặng Hà Lan   [RECRUITER - Công ty CP Mộc Lan EduTech - VERIFIED]
+ky-thuat@moclan-edu.example                    Demo@12345   Ngô Đức Sơn   [REVIEWER - Công ty CP Mộc Lan EduTech - VERIFIED]
+owner@daiduong-mobile.example                  Demo@12345   Ngô Quang Khôi   [OWNER - Công ty TNHH Đại Dương Mobile - VERIFIED]
+tuyendung@daiduong-mobile.example              Demo@12345   Vũ Gia Lâm   [RECRUITER - Công ty TNHH Đại Dương Mobile - VERIFIED]
+ky-thuat@daiduong-mobile.example               Demo@12345   Trần Thành Tùng   [REVIEWER - Công ty TNHH Đại Dương Mobile - VERIFIED]
+owner@songhong-iot.example                     Demo@12345   Nguyễn Phương Vy   [OWNER - Công ty CP Sông Hồng IoT - VERIFIED]
+tuyendung@songhong-iot.example                 Demo@12345   Vũ Công Long   [RECRUITER - Công ty CP Sông Hồng IoT - VERIFIED]
+ky-thuat@songhong-iot.example                  Demo@12345   Hoàng Gia Bách   [REVIEWER - Công ty CP Sông Hồng IoT - VERIFIED]
+owner@thanglong-hosp.example                   Demo@12345   Hồ Văn Đạt   [OWNER - Công ty TNHH Thăng Long Hospitality - VERIFIED]
+tuyendung@thanglong-hosp.example               Demo@12345   Phạm Thành Kiên   [RECRUITER - Công ty TNHH Thăng Long Hospitality - VERIFIED]
+ky-thuat@thanglong-hosp.example                Demo@12345   Phạm Quang Sơn   [REVIEWER - Công ty TNHH Thăng Long Hospitality - VERIFIED]
+owner@phuonghoang-games.example                Demo@12345   Phạm Văn Dũng   [OWNER - Công ty TNHH Phượng Hoàng Games - PENDING]
+owner@tana-trading.example                     Demo@12345   Bùi Minh Kiên   [OWNER - Công ty TNHH Tân Á Trading - REJECTED]
+owner@rang-dong-software.example               Demo@12345   Dương Gia Bách   [OWNER - Công ty TNHH Rạng Đông Software - VERIFIED]
+tuyendung@rang-dong-software.example           Demo@12345   Trương Văn Bách   [RECRUITER - Công ty TNHH Rạng Đông Software - VERIFIED]
+ky-thuat@rang-dong-software.example            Demo@12345   Lý Diệu Lan   [REVIEWER - Công ty TNHH Rạng Đông Software - VERIFIED]
+owner@cuu-long-cloud.example                   Demo@12345   Trương Ngọc Hương   [OWNER - Công ty CP Cửu Long Cloud - VERIFIED]
+tuyendung@cuu-long-cloud.example               Demo@12345   Lê Diệu Trang   [RECRUITER - Công ty CP Cửu Long Cloud - VERIFIED]
+ky-thuat@cuu-long-cloud.example                Demo@12345   Đỗ Mai Thảo   [REVIEWER - Công ty CP Cửu Long Cloud - VERIFIED]
+owner@truong-son-analytics.example             Demo@12345   Bùi Quang Long   [OWNER - Công ty TNHH Trường Sơn Analytics - VERIFIED]
+tuyendung@truong-son-analytics.example         Demo@12345   Lê Anh Tùng   [RECRUITER - Công ty TNHH Trường Sơn Analytics - VERIFIED]
+ky-thuat@truong-son-analytics.example          Demo@12345   Đặng Phương Yến   [REVIEWER - Công ty TNHH Trường Sơn Analytics - VERIFIED]
+owner@hong-ha-fintech.example                  Demo@12345   Lý Quang Dũng   [OWNER - Công ty CP Hồng Hà Fintech - VERIFIED]
+tuyendung@hong-ha-fintech.example              Demo@12345   Trương Bảo Ngân   [RECRUITER - Công ty CP Hồng Hà Fintech - VERIFIED]
+ky-thuat@hong-ha-fintech.example               Demo@12345   Bùi Ngọc Hương   [REVIEWER - Công ty CP Hồng Hà Fintech - VERIFIED]
+owner@bach-ma-security.example                 Demo@12345   Đặng Tuấn Sơn   [OWNER - Công ty TNHH Bạch Mã Security - VERIFIED]
+tuyendung@bach-ma-security.example             Demo@12345   Hồ Thùy Thảo   [RECRUITER - Công ty TNHH Bạch Mã Security - VERIFIED]
+ky-thuat@bach-ma-security.example              Demo@12345   Lê Thùy Hương   [REVIEWER - Công ty TNHH Bạch Mã Security - VERIFIED]
+owner@phu-xuan-retail-tech.example             Demo@12345   Phạm Tuấn Long   [OWNER - Công ty CP Phú Xuân Retail Tech - VERIFIED]
+tuyendung@phu-xuan-retail-tech.example         Demo@12345   Phạm Quang Hùng   [RECRUITER - Công ty CP Phú Xuân Retail Tech - VERIFIED]
+ky-thuat@phu-xuan-retail-tech.example          Demo@12345   Dương Văn Sơn   [REVIEWER - Công ty CP Phú Xuân Retail Tech - VERIFIED]
+owner@ngoc-lan-health.example                  Demo@12345   Phạm Đức Bách   [OWNER - Công ty TNHH Ngọc Lan Health - VERIFIED]
+tuyendung@ngoc-lan-health.example              Demo@12345   Trần Diệu Nhung   [RECRUITER - Công ty TNHH Ngọc Lan Health - VERIFIED]
+ky-thuat@ngoc-lan-health.example               Demo@12345   Phan Mai Ngân   [REVIEWER - Công ty TNHH Ngọc Lan Health - VERIFIED]
+owner@thien-ma-robotics.example                Demo@12345   Lê Ngọc Hạnh   [OWNER - Công ty CP Thiên Mã Robotics - PENDING]
+owner@au-lac-media.example                     Demo@12345   Phan Văn Trung   [OWNER - Công ty TNHH Âu Lạc Media - VERIFIED]
+tuyendung@au-lac-media.example                 Demo@12345   Ngô Mai Ngân   [RECRUITER - Công ty TNHH Âu Lạc Media - VERIFIED]
+ky-thuat@au-lac-media.example                  Demo@12345   Ngô Hữu Hiếu   [REVIEWER - Công ty TNHH Âu Lạc Media - VERIFIED]
+owner@dong-du-edutech.example                  Demo@12345   Vũ Công Bách   [OWNER - Công ty CP Đông Du EduTech - VERIFIED]
+tuyendung@dong-du-edutech.example              Demo@12345   Hoàng Phương Quỳnh   [RECRUITER - Công ty CP Đông Du EduTech - VERIFIED]
+ky-thuat@dong-du-edutech.example               Demo@12345   Trương Quang Phong   [REVIEWER - Công ty CP Đông Du EduTech - VERIFIED]
+owner@sao-mai-telecom.example                  Demo@12345   Nguyễn Thùy Ngân   [OWNER - Công ty TNHH Sao Mai Telecom - VERIFIED]
+tuyendung@sao-mai-telecom.example              Demo@12345   Phạm Thu Hương   [RECRUITER - Công ty TNHH Sao Mai Telecom - VERIFIED]
+ky-thuat@sao-mai-telecom.example               Demo@12345   Dương Thành Khôi   [REVIEWER - Công ty TNHH Sao Mai Telecom - VERIFIED]
+owner@huong-giang-travel.example               Demo@12345   Vũ Bảo Linh   [OWNER - Công ty CP Hương Giang Travel - VERIFIED]
+tuyendung@huong-giang-travel.example           Demo@12345   Hồ Diệu Thảo   [RECRUITER - Công ty CP Hương Giang Travel - VERIFIED]
+ky-thuat@huong-giang-travel.example            Demo@12345   Phạm Minh Phong   [REVIEWER - Công ty CP Hương Giang Travel - VERIFIED]
+owner@bao-long-insurtech.example               Demo@12345   Ngô Công Nam   [OWNER - Công ty TNHH Bảo Long Insurtech - REJECTED]
+owner@cam-thach-games.example                  Demo@12345   Bùi Thu Chi   [OWNER - Công ty CP Cẩm Thạch Games - VERIFIED]
+tuyendung@cam-thach-games.example              Demo@12345   Phan Bảo Trang   [RECRUITER - Công ty CP Cẩm Thạch Games - VERIFIED]
+ky-thuat@cam-thach-games.example               Demo@12345   Dương Quang Trung   [REVIEWER - Công ty CP Cẩm Thạch Games - VERIFIED]
+owner@linh-chi-agritech.example                Demo@12345   Đặng Đức Hùng   [OWNER - Công ty TNHH Linh Chi Agritech - VERIFIED]
+tuyendung@linh-chi-agritech.example            Demo@12345   Trương Ngọc Giang   [RECRUITER - Công ty TNHH Linh Chi Agritech - VERIFIED]
+ky-thuat@linh-chi-agritech.example             Demo@12345   Trần Công Dũng   [REVIEWER - Công ty TNHH Linh Chi Agritech - VERIFIED]
+owner@minh-chau-logistics.example              Demo@12345   Hồ Hà Thảo   [OWNER - Công ty CP Minh Châu Logistics - VERIFIED]
+tuyendung@minh-chau-logistics.example          Demo@12345   Dương Tuấn Trung   [RECRUITER - Công ty CP Minh Châu Logistics - VERIFIED]
+ky-thuat@minh-chau-logistics.example           Demo@12345   Đặng Bảo Yến   [REVIEWER - Công ty CP Minh Châu Logistics - VERIFIED]
+owner@thanh-binh-devops.example                Demo@12345   Hồ Minh Sơn   [OWNER - Công ty TNHH Thanh Bình DevOps - VERIFIED]
+tuyendung@thanh-binh-devops.example            Demo@12345   Ngô Văn Long   [RECRUITER - Công ty TNHH Thanh Bình DevOps - VERIFIED]
+ky-thuat@thanh-binh-devops.example             Demo@12345   Hồ Văn Sơn   [REVIEWER - Công ty TNHH Thanh Bình DevOps - VERIFIED]
+owner@kim-nguu-mobile.example                  Demo@12345   Bùi Minh Phong   [OWNER - Công ty CP Kim Ngưu Mobile - VERIFIED]
+tuyendung@kim-nguu-mobile.example              Demo@12345   Phạm Bảo Chi   [RECRUITER - Công ty CP Kim Ngưu Mobile - VERIFIED]
+ky-thuat@kim-nguu-mobile.example               Demo@12345   Bùi Khánh Thảo   [REVIEWER - Công ty CP Kim Ngưu Mobile - VERIFIED]
+owner@hoang-mai-iot.example                    Demo@12345   Hồ Anh Phong   [OWNER - Công ty TNHH Hoàng Mai IoT - VERIFIED]
+tuyendung@hoang-mai-iot.example                Demo@12345   Bùi Gia Hiếu   [RECRUITER - Công ty TNHH Hoàng Mai IoT - VERIFIED]
+ky-thuat@hoang-mai-iot.example                 Demo@12345   Đỗ Anh Tùng   [REVIEWER - Công ty TNHH Hoàng Mai IoT - VERIFIED]
+owner@lac-hong-data.example                    Demo@12345   Dương Văn Hùng   [OWNER - Công ty CP Lạc Hồng Data - PENDING]
+owner@tay-son-embedded.example                 Demo@12345   Đỗ Diệu Hương   [OWNER - Công ty TNHH Tây Sơn Embedded - VERIFIED]
+tuyendung@tay-son-embedded.example             Demo@12345   Trần Thành Việt   [RECRUITER - Công ty TNHH Tây Sơn Embedded - VERIFIED]
+ky-thuat@tay-son-embedded.example              Demo@12345   Đỗ Công Hùng   [REVIEWER - Công ty TNHH Tây Sơn Embedded - VERIFIED]
+owner@viet-tien-commerce.example               Demo@12345   Hồ Phương Thảo   [OWNER - Công ty CP Việt Tiến Commerce - VERIFIED]
+tuyendung@viet-tien-commerce.example           Demo@12345   Phan Bảo Linh   [RECRUITER - Công ty CP Việt Tiến Commerce - VERIFIED]
+ky-thuat@viet-tien-commerce.example            Demo@12345   Đặng Công Dũng   [REVIEWER - Công ty CP Việt Tiến Commerce - VERIFIED]
+owner@an-phuoc-bank-tech.example               Demo@12345   Nguyễn Hà Trang   [OWNER - Công ty TNHH An Phước Bank Tech - VERIFIED]
+tuyendung@an-phuoc-bank-tech.example           Demo@12345   Dương Quang Việt   [RECRUITER - Công ty TNHH An Phước Bank Tech - VERIFIED]
+ky-thuat@an-phuoc-bank-tech.example            Demo@12345   Hoàng Minh Phong   [REVIEWER - Công ty TNHH An Phước Bank Tech - VERIFIED]
+owner@quang-trung-cyber.example                Demo@12345   Hồ Ngọc Yến   [OWNER - Công ty CP Quang Trung Cyber - VERIFIED]
+tuyendung@quang-trung-cyber.example            Demo@12345   Trương Thị My   [RECRUITER - Công ty CP Quang Trung Cyber - VERIFIED]
+ky-thuat@quang-trung-cyber.example             Demo@12345   Vũ Gia Hiếu   [REVIEWER - Công ty CP Quang Trung Cyber - VERIFIED]
+owner@ha-long-smart-city.example               Demo@12345   Lê Khánh Trâm   [OWNER - Công ty TNHH Hạ Long Smart City - VERIFIED]
+tuyendung@ha-long-smart-city.example           Demo@12345   Phan Minh Trung   [RECRUITER - Công ty TNHH Hạ Long Smart City - VERIFIED]
+ky-thuat@ha-long-smart-city.example            Demo@12345   Đặng Thị Trang   [REVIEWER - Công ty TNHH Hạ Long Smart City - VERIFIED]
+owner@dai-viet-cloud.example                   Demo@12345   Ngô Thu Vy   [OWNER - Công ty CP Đại Việt Cloud - VERIFIED]
+tuyendung@dai-viet-cloud.example               Demo@12345   Hồ Anh Long   [RECRUITER - Công ty CP Đại Việt Cloud - VERIFIED]
+ky-thuat@dai-viet-cloud.example                Demo@12345   Trần Phương Ngân   [REVIEWER - Công ty CP Đại Việt Cloud - VERIFIED]
+owner@thuy-tien-design-studio.example          Demo@12345   Nguyễn Đức Tùng   [OWNER - Công ty TNHH Thủy Tiên Design Studio - VERIFIED]
+tuyendung@thuy-tien-design-studio.example      Demo@12345   Phạm Mai Hương   [RECRUITER - Công ty TNHH Thủy Tiên Design Studio - VERIFIED]
+ky-thuat@thuy-tien-design-studio.example       Demo@12345   Trần Anh Sơn   [REVIEWER - Công ty TNHH Thủy Tiên Design Studio - VERIFIED]
+owner@phong-nha-tourism-tech.example           Demo@12345   Nguyễn Minh Phong   [OWNER - Công ty CP Phong Nha Tourism Tech - VERIFIED]
+tuyendung@phong-nha-tourism-tech.example       Demo@12345   Nguyễn Mai Trâm   [RECRUITER - Công ty CP Phong Nha Tourism Tech - VERIFIED]
+ky-thuat@phong-nha-tourism-tech.example        Demo@12345   Ngô Mai Quỳnh   [REVIEWER - Công ty CP Phong Nha Tourism Tech - VERIFIED]
+owner@cat-tien-ai.example                      Demo@12345   Lê Thùy Hạnh   [OWNER - Công ty TNHH Cát Tiên AI - VERIFIED]
+tuyendung@cat-tien-ai.example                  Demo@12345   Lê Quang Hiếu   [RECRUITER - Công ty TNHH Cát Tiên AI - VERIFIED]
+ky-thuat@cat-tien-ai.example                   Demo@12345   Trần Tuấn Kiên   [REVIEWER - Công ty TNHH Cát Tiên AI - VERIFIED]
+owner@bac-ha-erp.example                       Demo@12345   Ngô Bảo Linh   [OWNER - Công ty CP Bắc Hà ERP - REJECTED]
+owner@nam-sach-hr-tech.example                 Demo@12345   Ngô Minh Sơn   [OWNER - Công ty TNHH Nam Sách HR Tech - VERIFIED]
+tuyendung@nam-sach-hr-tech.example             Demo@12345   Lê Thành Trung   [RECRUITER - Công ty TNHH Nam Sách HR Tech - VERIFIED]
+ky-thuat@nam-sach-hr-tech.example              Demo@12345   Hoàng Khánh Hạnh   [REVIEWER - Công ty TNHH Nam Sách HR Tech - VERIFIED]
+owner@tam-dao-energy-tech.example              Demo@12345   Dương Công Khôi   [OWNER - Công ty CP Tam Đảo Energy Tech - PENDING]
+owner@ba-vi-foodtech.example                   Demo@12345   Hồ Văn Lâm   [OWNER - Công ty TNHH Ba Vì Foodtech - VERIFIED]
+tuyendung@ba-vi-foodtech.example               Demo@12345   Phạm Thị My   [RECRUITER - Công ty TNHH Ba Vì Foodtech - VERIFIED]
+ky-thuat@ba-vi-foodtech.example                Demo@12345   Đặng Thành Kiên   [REVIEWER - Công ty TNHH Ba Vì Foodtech - VERIFIED]
+owner@co-loa-blockchain-lab.example            Demo@12345   Lê Phương Hương   [OWNER - Công ty CP Cổ Loa Blockchain Lab - VERIFIED]
+tuyendung@co-loa-blockchain-lab.example        Demo@12345   Trương Gia Lâm   [RECRUITER - Công ty CP Cổ Loa Blockchain Lab - VERIFIED]
+ky-thuat@co-loa-blockchain-lab.example         Demo@12345   Đặng Thành Tùng   [REVIEWER - Công ty CP Cổ Loa Blockchain Lab - VERIFIED]
+owner@hoi-an-creative.example                  Demo@12345   Nguyễn Thùy Hương   [OWNER - Công ty TNHH Hội An Creative - VERIFIED]
+tuyendung@hoi-an-creative.example              Demo@12345   Bùi Thành Dũng   [RECRUITER - Công ty TNHH Hội An Creative - VERIFIED]
+ky-thuat@hoi-an-creative.example               Demo@12345   Ngô Thùy Trâm   [REVIEWER - Công ty TNHH Hội An Creative - VERIFIED]
+owner@me-kong-fulfillment.example              Demo@12345   Lý Minh Bách   [OWNER - Công ty CP Mê Kông Fulfillment - VERIFIED]
+tuyendung@me-kong-fulfillment.example          Demo@12345   Đặng Minh Kiên   [RECRUITER - Công ty CP Mê Kông Fulfillment - VERIFIED]
+ky-thuat@me-kong-fulfillment.example           Demo@12345   Trần Minh Hùng   [REVIEWER - Công ty CP Mê Kông Fulfillment - VERIFIED]
+
+=== SINH VIEN (90) ===
+student.demo@ptit.example                      Demo@12345   Trần Minh Khang
+sv01.ngan@ptit.example                         Demo@12345   Đỗ Mai Ngân
+sv02.thao@ptit.example                         Demo@12345   Phạm Ngọc Thảo
+sv03.hung@ptit.example                         Demo@12345   Đỗ Gia Hùng
+sv04.nam@ptit.example                          Demo@12345   Nguyễn Gia Nam
+sv05.hieu@ptit.example                         Demo@12345   Hoàng Hữu Hiếu
+sv06.khoi@ptit.example                         Demo@12345   Trương Công Khôi
+sv07.thao@ptit.example                         Demo@12345   Đỗ Diệu Thảo
+sv08.son@ptit.example                          Demo@12345   Hoàng Hữu Sơn
+sv09.lam@ptit.example                          Demo@12345   Đỗ Anh Lâm
+sv10.vy@ptit.example                           Demo@12345   Trương Ngọc Vy
+sv11.lan@ptit.example                          Demo@12345   Đặng Thu Lan
+sv12.chi@ptit.example                          Demo@12345   Dương Ngọc Chi
+sv13.vy@ptit.example                           Demo@12345   Đỗ Phương Vy
+sv14.nhung@ptit.example                        Demo@12345   Phan Thùy Nhung
+sv15.chi@ptit.example                          Demo@12345   Nguyễn Thu Chi
+sv16.giang@ptit.example                        Demo@12345   Vũ Thị Giang
+sv17.trung@ptit.example                        Demo@12345   Đặng Gia Trung
+sv18.nam@ptit.example                          Demo@12345   Hoàng Anh Nam
+sv19.long@ptit.example                         Demo@12345   Đặng Văn Long
+sv20.dat@ptit.example                          Demo@12345   Hoàng Văn Đạt
+sv21.bach@ptit.example                         Demo@12345   Phan Gia Bách
+sv22.thao@ptit.example                         Demo@12345   Dương Bảo Thảo
+sv23.hung@ptit.example                         Demo@12345   Đỗ Quang Hùng
+sv24.yen@ptit.example                          Demo@12345   Hoàng Diệu Yến
+sv25.hieu@ptit.example                         Demo@12345   Đỗ Anh Hiếu
+sv26.long@ptit.example                         Demo@12345   Lý Anh Long
+sv27.trang@ptit.example                        Demo@12345   Nguyễn Khánh Trang
+sv28.tung@ptit.example                         Demo@12345   Trương Anh Tùng
+sv29.trung@ptit.example                        Demo@12345   Nguyễn Tuấn Trung
+sv30.trang@ptit.example                        Demo@12345   Bùi Mai Trang
+sv31.dat@ptit.example                          Demo@12345   Trương Quang Đạt
+sv32.dung@ptit.example                         Demo@12345   Ngô Thành Dũng
+sv33.thao@ptit.example                         Demo@12345   Hồ Ngọc Thảo
+sv34.dung@ptit.example                         Demo@12345   Dương Thành Dũng
+sv35.hung@ptit.example                         Demo@12345   Hoàng Quang Hùng
+sv36.trang@ptit.example                        Demo@12345   Đỗ Thùy Trang
+sv37.nam@ptit.example                          Demo@12345   Hồ Công Nam
+sv38.trung@ptit.example                        Demo@12345   Hồ Anh Trung
+sv39.son@ptit.example                          Demo@12345   Vũ Hữu Sơn
+sv40.hung@ptit.example                         Demo@12345   Hoàng Gia Hùng
+sv41.bach@ptit.example                         Demo@12345   Hồ Đức Bách
+sv42.yen@ptit.example                          Demo@12345   Đỗ Thu Yến
+sv43.ngan@ptit.example                         Demo@12345   Ngô Thị Ngân
+sv44.huong@ptit.example                        Demo@12345   Lý Khánh Hương
+sv45.tung@ptit.example                         Demo@12345   Phạm Công Tùng
+sv46.giang@ptit.example                        Demo@12345   Vũ Mai Giang
+sv47.viet@ptit.example                         Demo@12345   Dương Tuấn Việt
+sv48.hung@ptit.example                         Demo@12345   Đặng Gia Hùng
+sv49.long@ptit.example                         Demo@12345   Hoàng Thành Long
+sv50.linh@ptit.example                         Demo@12345   Lý Ngọc Linh
+sv51.vy@ptit.example                           Demo@12345   Đặng Diệu Vy
+sv52.ngan@ptit.example                         Demo@12345   Đặng Mai Ngân
+sv53.nhung@ptit.example                        Demo@12345   Trương Thùy Nhung
+sv54.viet@ptit.example                         Demo@12345   Phan Văn Việt
+sv55.hieu@ptit.example                         Demo@12345   Ngô Thành Hiếu
+sv56.my@ptit.example                           Demo@12345   Trương Thùy My
+sv57.tung@ptit.example                         Demo@12345   Bùi Anh Tùng
+sv58.tram@ptit.example                         Demo@12345   Đặng Bảo Trâm
+sv59.hieu@ptit.example                         Demo@12345   Nguyễn Thành Hiếu
+sv60.long@ptit.example                         Demo@12345   Lý Tuấn Long
+sv61.nam@ptit.example                          Demo@12345   Nguyễn Anh Nam
+sv62.khoi@ptit.example                         Demo@12345   Đặng Công Khôi
+sv63.nam@ptit.example                          Demo@12345   Nguyễn Đức Nam
+sv64.lam@ptit.example                          Demo@12345   Bùi Quang Lâm
+sv65.vy@ptit.example                           Demo@12345   Hồ Thu Vy
+sv66.dung@ptit.example                         Demo@12345   Nguyễn Quang Dũng
+sv67.kien@ptit.example                         Demo@12345   Vũ Gia Kiên
+sv68.khoi@ptit.example                         Demo@12345   Vũ Gia Khôi
+sv69.lan@ptit.example                          Demo@12345   Phạm Khánh Lan
+sv70.long@ptit.example                         Demo@12345   Vũ Hữu Long
+sv71.khoi@ptit.example                         Demo@12345   Đỗ Văn Khôi
+sv72.dat@ptit.example                          Demo@12345   Trần Văn Đạt
+sv73.kien@ptit.example                         Demo@12345   Hồ Quang Kiên
+sv74.kien@ptit.example                         Demo@12345   Lê Đức Kiên
+sv75.hieu@ptit.example                         Demo@12345   Dương Thành Hiếu
+sv76.hanh@ptit.example                         Demo@12345   Dương Khánh Hạnh
+sv77.son@ptit.example                          Demo@12345   Ngô Công Sơn
+sv78.yen@ptit.example                          Demo@12345   Ngô Bảo Yến
+sv79.son@ptit.example                          Demo@12345   Hồ Thành Sơn
+sv80.nhung@ptit.example                        Demo@12345   Đặng Thị Nhung
+sv81.linh@ptit.example                         Demo@12345   Ngô Hà Linh
+sv82.hieu@ptit.example                         Demo@12345   Đặng Hữu Hiếu
+sv83.hung@ptit.example                         Demo@12345   Trần Đức Hùng
+sv84.ngan@ptit.example                         Demo@12345   Lý Mai Ngân
+sv85.phong@ptit.example                        Demo@12345   Nguyễn Hữu Phong
+sv86.long@ptit.example                         Demo@12345   Bùi Công Long
+sv87.khoi@ptit.example                         Demo@12345   Lê Đức Khôi
+sv88.nhung@ptit.example                        Demo@12345   Hồ Ngọc Nhung
+sv89.viet@ptit.example                         Demo@12345   Hồ Công Việt
+
+Ghi chu:
+- Cong ty trang thai PENDING / REJECTED dung de thu luong xet duyet cua nha truong.
+- Sinh vien so thu tu 52-54 co ho so thua, 55-57 chua duoc xac minh (khong ung tuyen duoc).
+- Du lieu chi co sau khi chay seed (xem docs/tai-khoan-demo.txt muc cuoi):
+  docker compose exec -e NODE_ENV=development worker pnpm db:seed
+- Seed da doi so luong, nen de nap lai tu dau can xoa du lieu cu: docker compose down -v
+  roi docker compose up -d --build, sau do chay lenh seed o tren.

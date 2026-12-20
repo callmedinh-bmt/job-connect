@@ -1,5 +1,5 @@
 import path from "node:path";
-import { env, pipeline, type FeatureExtractionPipeline } from "@huggingface/transformers";
+import type { FeatureExtractionPipeline } from "@huggingface/transformers";
 import { moduleLogger } from "@/lib/logger";
 
 const log = moduleLogger("matching.embedding");
@@ -100,6 +100,8 @@ export class Embedder implements TextEmbedder {
         const cacheDir = path.resolve(/*turbopackIgnore: true*/ process.env.MODEL_CACHE_DIR ?? "./.cache/models");
         const allowDownload = process.env.HF_HUB_OFFLINE !== "1" && process.env.MODEL_DOWNLOAD === "1";
 
+        // Nạp lười: container web không có onnxruntime-node, chỉ worker mới thật sự tạo embedding.
+        const { env, pipeline } = await import("@huggingface/transformers");
         env.cacheDir = cacheDir;
         env.useFSCache = true;
         env.allowRemoteModels = allowDownload;
