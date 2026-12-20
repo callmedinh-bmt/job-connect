@@ -1,5 +1,3 @@
-import { existsSync } from "node:fs";
-import path from "node:path";
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { SiteHeader, type SiteHeaderActor } from "@/components/marketing/site-header";
@@ -15,15 +13,14 @@ export default async function PublicLayout({ children }: { children: ReactNode }
           }
         : null;
 
-    const hasLogo = existsSync(path.join(process.cwd(), "public", "brand", "ptit-logo.svg"));
 
     return (
         <div className="flex min-h-screen flex-col bg-primary text-primary">
-            <SiteHeader actor={headerActor} hasLogo={hasLogo} />
+            <SiteHeader actor={headerActor} />
             <main id="main" className="flex-1">
                 {children}
             </main>
-            <SiteFooter actor={headerActor} hasLogo={hasLogo} />
+            <SiteFooter actor={headerActor} />
         </div>
     );
 }

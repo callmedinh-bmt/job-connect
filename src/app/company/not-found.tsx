@@ -8,7 +8,7 @@ export default function CompanyNotFound() {
             title="Không tìm thấy trang"
             description="Trang bạn đang tìm không tồn tại hoặc đã được di chuyển."
             action={
-                <Button href="/company" color="secondary" size="md" iconLeading={ArrowLeft}>
+                <Button href="/company" color="secondary" size="md" iconLeading={<ArrowLeft data-icon className="size-4" />}>
                     Về tổng quan doanh nghiệp
                 </Button>
             }

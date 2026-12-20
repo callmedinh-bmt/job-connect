@@ -2,6 +2,7 @@ import { requirePageActor } from "@/lib/session";
 import { isAiMatchEnabled } from "@/modules/matching/queries";
 import { studentDashboard } from "@/modules/report/dashboards";
 import { StudentDashboardView, type StudentDashboardData } from "@/components/student/dashboard-view";
+import { toIso } from "@/lib/datetime";
 
 export default async function StudentDashboardPage() {
     const actor = await requirePageActor("STUDENT");
@@ -14,21 +15,21 @@ export default async function StudentDashboardPage() {
         publishedResults: dashboard.publishedResults,
         nearestDeadlines: dashboard.nearestDeadlines.map((d) => ({
             ...d,
-            submitDeadline: d.submitDeadline ? d.submitDeadline.toISOString() : null,
+            submitDeadline: d.submitDeadline ? toIso(d.submitDeadline) : null,
         })),
         recommendations: dashboard.recommendations.map((r) => ({
             ...r,
-            applyDeadline: r.applyDeadline ? r.applyDeadline.toISOString() : null,
+            applyDeadline: r.applyDeadline ? toIso(r.applyDeadline) : null,
         })),
         missingSkills: dashboard.missingSkills,
         scoresByCategory: dashboard.scoresByCategory,
         upcomingInterviews: dashboard.upcomingInterviews.map((iv) => ({
             ...iv,
-            scheduledAt: iv.scheduledAt.toISOString(),
+            scheduledAt: toIso(iv.scheduledAt),
         })),
         recentActivity: dashboard.recentActivity.map((act) => ({
             ...act,
-            createdAt: act.createdAt.toISOString(),
+            createdAt: toIso(act.createdAt),
         })),
     };
 

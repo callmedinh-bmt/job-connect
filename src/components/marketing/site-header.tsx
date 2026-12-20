@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { BrandLogo } from "@/components/shared/brand-logo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Menu01, XClose } from "@untitledui/icons";
@@ -19,7 +20,6 @@ export interface SiteHeaderActor {
 
 export interface SiteHeaderProps {
     actor: SiteHeaderActor | null;
-    hasLogo?: boolean;
 }
 
 const NAV_ITEMS = [
@@ -27,7 +27,7 @@ const NAV_ITEMS = [
     { href: "/companies", label: "Doanh nghiệp" },
 ] as const;
 
-export function SiteHeader({ actor, hasLogo = false }: SiteHeaderProps) {
+export function SiteHeader({ actor }: SiteHeaderProps) {
     const pathname = usePathname();
     const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -40,15 +40,7 @@ export function SiteHeader({ actor, hasLogo = false }: SiteHeaderProps) {
                         className="flex items-center gap-2.5 rounded-md outline-brand transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2"
                         aria-label={brand.name}
                     >
-                        {hasLogo ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img src={brand.logoPath} alt={brand.name} className="h-8 w-auto" />
-                        ) : (
-                            <span className="flex size-8 items-center justify-center rounded-lg bg-brand-solid text-sm font-bold tracking-tight text-white">
-                                JC
-                            </span>
-                        )}
-                        <span className="text-base font-semibold tracking-tight text-primary">{brand.short}</span>
+                        <BrandLogo height={32} showPtit />
                     </Link>
 
                     <nav aria-label="Điều hướng chính" className="hidden items-center gap-1 md:flex">

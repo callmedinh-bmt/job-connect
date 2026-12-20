@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Link03 } from "@untitledui/icons";
 import { Avatar } from "@/components/base/avatar/avatar";
 import { NAV_BY_ROLE, findActiveItem } from "@/components/shell/nav-config";
+import { BrandLogo } from "@/components/shared/brand-logo";
 import { brand } from "@/config/brand";
 import { ROLE_LABEL } from "@/modules/common/labels";
 import type { UserRole } from "@/modules/common/enums";
@@ -37,9 +37,7 @@ export function SidebarNav({ role, user, expanded = false, onNavigate }: Sidebar
     return (
         <div className="flex h-full flex-col gap-6 py-4">
             <Link href={nav.home} onClick={onNavigate} aria-label={`${brand.short} – về trang chủ`} className={cx("mx-3 flex items-center gap-3 rounded-lg px-2 py-1 outline-brand focus-visible:outline-2 focus-visible:outline-offset-2", !expanded && "justify-center xl:justify-start")}>
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-solid text-white">
-                    <Link03 className="size-5" aria-hidden="true" />
-                </span>
+                <BrandLogo height={32} showName={false} />
                 <span className={cx("text-lg font-semibold text-primary", label)}>{brand.short}</span>
             </Link>
 

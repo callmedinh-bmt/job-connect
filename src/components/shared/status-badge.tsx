@@ -1,3 +1,5 @@
+"use client";
+
 import { AlertCircle, AlertTriangle, CheckCircle, Circle, Clock, XCircle } from "@untitledui/icons";
 import { BadgeWithIcon } from "@/components/base/badges/badges";
 import type { IconComponentType } from "@/components/base/badges/badge-types";

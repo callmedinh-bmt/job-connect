@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { Link03 } from "@untitledui/icons";
 import { AuthBackdrop } from "@/components/auth/auth-backdrop";
+import { BrandLogo } from "@/components/shared/brand-logo";
 import { brand } from "@/config/brand";
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
@@ -13,10 +13,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
                         href="/"
                         className="inline-flex items-center gap-2.5 rounded-lg outline-brand focus-visible:outline-2 focus-visible:outline-offset-2"
                     >
-                        <span className="flex size-9 items-center justify-center rounded-lg bg-brand-solid text-white">
-                            <Link03 className="size-5" aria-hidden="true" />
-                        </span>
-                        <span className="text-lg font-semibold text-primary">{brand.short}</span>
+                        <BrandLogo height={36} showPtit nameClassName="text-lg" />
                     </Link>
                 </header>
 

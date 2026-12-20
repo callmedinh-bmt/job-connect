@@ -72,7 +72,7 @@ export default async function EditCompanyChallengePage({ params }: PageProps) {
                     </p>
                 </div>
                 <div className="flex flex-wrap items-center justify-center gap-3">
-                    <Button href={`/company/challenges/${id}`} color="primary" size="md" iconLeading={ArrowLeft}>
+                    <Button href={`/company/challenges/${id}`} color="primary" size="md" iconLeading={<ArrowLeft data-icon className="size-4" />}>
                         Về trang quản lý bài toán
                     </Button>
                     <Link

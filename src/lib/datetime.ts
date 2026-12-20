@@ -24,3 +24,8 @@ export function timeLeft(to: Date | string | null | undefined, now = new Date())
 }
 
 export const addDays = (d: Date, days: number): Date => new Date(d.getTime() + days * 86_400_000);
+
+/** Đổi Date hoặc chuỗi thời gian (kết quả SQL thô) sang ISO để truyền xuống Client Component. */
+export function toIso(value: Date | string): string {
+    return new Date(value).toISOString();
+}

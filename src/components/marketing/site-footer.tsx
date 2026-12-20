@@ -1,14 +1,14 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/shared/brand-logo";
 import { brand } from "@/config/brand";
 import type { SiteHeaderActor } from "./site-header";
 import { ROLE_LABEL } from "@/modules/common/labels";
 
 export interface SiteFooterProps {
     actor: SiteHeaderActor | null;
-    hasLogo?: boolean;
 }
 
-export function SiteFooter({ actor, hasLogo = false }: SiteFooterProps) {
+export function SiteFooter({ actor }: SiteFooterProps) {
     const year = new Date().getFullYear();
 
     return (
@@ -20,15 +20,7 @@ export function SiteFooter({ actor, hasLogo = false }: SiteFooterProps) {
                             href="/"
                             className="flex w-fit items-center gap-2.5 rounded-md outline-brand focus-visible:outline-2 focus-visible:outline-offset-2"
                         >
-                            {hasLogo ? (
-                                // eslint-disable-next-line @next/next/no-img-element
-                                <img src={brand.logoPath} alt={brand.name} className="h-7 w-auto" />
-                            ) : (
-                                <span className="flex size-7 items-center justify-center rounded-lg bg-brand-solid text-xs font-bold text-white">
-                                    JC
-                                </span>
-                            )}
-                            <span className="text-base font-semibold tracking-tight text-primary">{brand.short}</span>
+                            <BrandLogo height={28} showPtit />
                         </Link>
                         <p className="max-w-md text-sm leading-6 text-tertiary">
                             Nền tảng kết nối sinh viên PTIT với doanh nghiệp thông qua bài toán thực tế, tiêu chí chấm minh bạch và quy trình bảo trợ bởi nhà trường.

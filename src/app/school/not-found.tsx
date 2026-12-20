@@ -8,7 +8,7 @@ export default function SchoolNotFound() {
             title="Không tìm thấy trang"
             description="Trang bạn đang tìm không tồn tại hoặc đã được di chuyển."
             action={
-                <Button href="/school" color="secondary" size="md" iconLeading={ArrowLeft}>
+                <Button href="/school" color="secondary" size="md" iconLeading={<ArrowLeft data-icon className="size-4" />}>
                     Về tổng quan nhà trường
                 </Button>
             }

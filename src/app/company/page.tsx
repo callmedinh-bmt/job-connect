@@ -2,6 +2,7 @@ import { requirePageActor } from "@/lib/session";
 import { getMyCompanyProfile } from "@/modules/company/service";
 import { listInterviewsForCompany } from "@/modules/interview/service";
 import { companyDashboard } from "@/modules/report/dashboards";
+import { toIso } from "@/lib/datetime";
 import {
     CompanyDashboardView,
     type CompanyDashboardData,
@@ -28,12 +29,12 @@ export default async function CompanyDashboardPage() {
         pendingGrading: dashboard.pendingGrading,
         resultDeadlines: dashboard.resultDeadlines.map((d) => ({
             ...d,
-            resultsDueAt: d.resultsDueAt ? d.resultsDueAt.toISOString() : null,
+            resultsDueAt: d.resultsDueAt ? toIso(d.resultsDueAt) : null,
         })),
         challengeComparison: dashboard.challengeComparison,
         actionItems: dashboard.actionItems.map((item) => ({
             ...item,
-            dueAt: item.dueAt ? item.dueAt.toISOString() : null,
+            dueAt: item.dueAt ? toIso(item.dueAt) : null,
         })),
         upcomingInterviews: upcomingInterviews.map((iv) => ({
             id: iv.id,
@@ -43,7 +44,7 @@ export default async function CompanyDashboardPage() {
             studentId: iv.studentId,
             studentName: iv.studentName,
             studentCode: iv.studentCode,
-            scheduledAt: iv.scheduledAt.toISOString(),
+            scheduledAt: toIso(iv.scheduledAt),
             durationMinutes: iv.durationMinutes,
             location: iv.location,
             status: iv.status,

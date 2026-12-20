@@ -2,6 +2,7 @@ import { requirePageActor } from "@/lib/session";
 import { schoolDashboard } from "@/modules/report/dashboards";
 import { queryAuditLogs } from "@/modules/school/queries";
 import { SchoolDashboardView, type SchoolDashboardData } from "@/components/school/dashboard/school-dashboard-view";
+import { toIso } from "@/lib/datetime";
 
 const AUDIT_ACTION_LABEL: Record<string, string> = {
     "challenge.submit": "Doanh nghiệp gửi duyệt bài toán",
@@ -52,7 +53,7 @@ export default async function SchoolDashboardPage() {
             id: row.id,
             title: formatAuditTitle(row.action, row.entityType),
             actor: row.actorName,
-            at: row.createdAt.toISOString(),
+            at: toIso(row.createdAt),
             reason: note,
         };
     });
@@ -62,25 +63,25 @@ export default async function SchoolDashboardPage() {
         approvalQueue: {
             challenges: raw.approvalQueue.challenges.map((c) => ({
                 ...c,
-                createdAt: c.createdAt.toISOString(),
+                createdAt: toIso(c.createdAt),
             })),
             companies: raw.approvalQueue.companies.map((c) => ({
                 ...c,
-                createdAt: c.createdAt.toISOString(),
+                createdAt: toIso(c.createdAt),
             })),
             appeals: raw.approvalQueue.appeals.map((a) => ({
                 ...a,
-                createdAt: a.createdAt.toISOString(),
+                createdAt: toIso(a.createdAt),
             })),
             reports: raw.approvalQueue.reports.map((r) => ({
                 ...r,
-                createdAt: r.createdAt.toISOString(),
+                createdAt: toIso(r.createdAt),
             })),
         },
         studentsByFaculty: raw.studentsByFaculty,
         overdueResults: raw.overdueResults.map((r) => ({
             ...r,
-            resultsDueAt: r.resultsDueAt ? r.resultsDueAt.toISOString() : null,
+            resultsDueAt: r.resultsDueAt ? toIso(r.resultsDueAt) : null,
         })),
         monthlyTrends: raw.monthlyTrends,
         topDemandedSkills: raw.topDemandedSkills,

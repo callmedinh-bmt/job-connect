@@ -132,7 +132,7 @@ export default async function CompanyChallengesPage({ searchParams }: PageProps)
                 description="Quản lý danh sách bài toán, theo dõi tiến độ ứng tuyển, chấm bài và thực hiện thao tác nhanh."
                 actions={
                     canWrite ? (
-                        <Button href="/company/challenges/new" color="primary" size="md" iconLeading={Plus}>
+                        <Button href="/company/challenges/new" color="primary" size="md" iconLeading={<Plus data-icon className="size-4" />}>
                             Tạo bài toán
                         </Button>
                     ) : undefined

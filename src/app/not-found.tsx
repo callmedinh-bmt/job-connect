@@ -20,7 +20,7 @@ export default function NotFound() {
                     </div>
 
                     <div className="flex flex-col-reverse gap-3 sm:flex-row">
-                        <Button color="secondary" size="xl" iconLeading={ArrowLeft} onClick={() => router.back()}>
+                        <Button color="secondary" size="xl" iconLeading={<ArrowLeft data-icon className="size-4" />} onClick={() => router.back()}>
                             Go back
                         </Button>
                         <Button size="xl" onClick={() => router.back()}>

@@ -331,6 +331,94 @@ export function StudentDashboardView({ data }: { data: StudentDashboardData }) {
                         )}
                     </section>
 
+                    {/* Lịch phỏng vấn sắp tới */}
+                    <section aria-labelledby="interviews-heading" className="flex flex-col gap-4 rounded-xl bg-primary p-5 shadow-xs ring-1 ring-secondary">
+                        <div className="flex items-center justify-between gap-2">
+                            <h2 id="interviews-heading" className="text-md font-semibold text-primary">
+                                Lịch phỏng vấn sắp tới
+                            </h2>
+                            <Button href="/student/interviews" color="link-color" size="sm">
+                                Xem lịch
+                            </Button>
+                        </div>
+
+                        {data.upcomingInterviews.length === 0 ? (
+                            <EmptyState
+                                icon={Calendar}
+                                title="Chưa có lịch phỏng vấn"
+                                description="Các lịch hẹn phỏng vấn từ doanh nghiệp sẽ hiển thị tại đây để bạn xác nhận."
+                                className="py-6"
+                            />
+                        ) : (
+                            <ul className="divide-y divide-secondary">
+                                {data.upcomingInterviews.slice(0, 4).map((iv) => (
+                                    <li key={iv.id} className="flex flex-col gap-1.5 py-3 first:pt-0 last:pb-0">
+                                        <div className="flex items-start justify-between gap-2">
+                                            <Link
+                                                href="/student/interviews"
+                                                className="text-sm font-semibold text-primary hover:text-brand-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                                            >
+                                                {iv.challengeTitle}
+                                            </Link>
+                                            <StatusBadge kind="interview" status={iv.status} size="sm" />
+                                        </div>
+                                        <p className="text-sm text-tertiary">{iv.companyName}</p>
+                                        <p className="tabular text-xs text-secondary">
+                                            {formatDateTime(iv.scheduledAt)} ({iv.durationMinutes} phút) · {iv.location}
+                                        </p>
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+                    </section>
+                </div>
+
+                {/* Cột phải hàng 1: Đơn theo trạng thái + Lịch phỏng vấn */}
+                <div className="flex flex-col gap-6 xl:col-span-5">
+                    {/* Tổng hợp đơn ứng tuyển theo trạng thái */}
+                    <section aria-labelledby="apps-summary-heading" className="flex flex-col gap-4 rounded-xl bg-primary p-5 shadow-xs ring-1 ring-secondary">
+                        <div className="flex items-center justify-between gap-2">
+                            <h2 id="apps-summary-heading" className="text-md font-semibold text-primary">
+                                Đơn ứng tuyển theo trạng thái
+                            </h2>
+                            <Button href="/student/applications" color="link-color" size="sm">
+                                Quản lý đơn
+                            </Button>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-4 border-b border-secondary pb-4">
+                            <div className="flex flex-col gap-1">
+                                <span className="text-sm text-tertiary">Tổng số đơn</span>
+                                <span className="tabular text-display-xs font-semibold text-primary">{formatNumber(data.applications.total)}</span>
+                                <DeltaLine current={data.applications.current30d} delta={appsDelta} unit="đơn trong 30 ngày" />
+                            </div>
+                            <div className="flex flex-col gap-1">
+                                <span className="text-sm text-tertiary">Kết quả công bố (30 ngày)</span>
+                                <span className="tabular text-display-xs font-semibold text-primary">{formatNumber(data.publishedResults.current30d)}</span>
+                                <DeltaLine current={data.publishedResults.current30d} delta={resultsDelta} unit="so với 30 ngày trước" hideCount />
+                            </div>
+                        </div>
+
+                        {statusRows.length === 0 ? (
+                            <p className="py-2 text-sm text-tertiary">Bạn chưa ứng tuyển bài toán nào.</p>
+                        ) : (
+                            <ul className="flex flex-col gap-2">
+                                {statusRows.map((row) => (
+                                    <li key={row.status}>
+                                        <Link
+                                            href={`/student/applications?status=${row.status}`}
+                                            className="flex items-center justify-between gap-3 rounded-lg px-2 py-1.5 transition hover:bg-primary_hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                                        >
+                                            <StatusBadge kind="application" status={row.status} size="sm" />
+                                            <span className="tabular text-sm font-semibold text-primary">{formatNumber(row.count)}</span>
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+                    </section>
+
+
                     {/* Tiến độ hồ sơ */}
                     <section aria-labelledby="profile-progress-heading" className="flex flex-col gap-4 rounded-xl bg-primary p-5 shadow-xs ring-1 ring-secondary">
                         <div className="flex items-start justify-between gap-4">
@@ -384,93 +472,6 @@ export function StudentDashboardView({ data }: { data: StudentDashboardData }) {
                                     ))}
                                 </ul>
                             </div>
-                        )}
-                    </section>
-                </div>
-
-                {/* Cột phải hàng 1: Đơn theo trạng thái + Lịch phỏng vấn */}
-                <div className="flex flex-col gap-6 xl:col-span-5">
-                    {/* Tổng hợp đơn ứng tuyển theo trạng thái */}
-                    <section aria-labelledby="apps-summary-heading" className="flex flex-col gap-4 rounded-xl bg-primary p-5 shadow-xs ring-1 ring-secondary">
-                        <div className="flex items-center justify-between gap-2">
-                            <h2 id="apps-summary-heading" className="text-md font-semibold text-primary">
-                                Đơn ứng tuyển theo trạng thái
-                            </h2>
-                            <Button href="/student/applications" color="link-color" size="sm">
-                                Quản lý đơn
-                            </Button>
-                        </div>
-
-                        <div className="grid grid-cols-2 gap-4 border-b border-secondary pb-4">
-                            <div className="flex flex-col gap-1">
-                                <span className="text-sm text-tertiary">Tổng số đơn</span>
-                                <span className="tabular text-display-xs font-semibold text-primary">{formatNumber(data.applications.total)}</span>
-                                <DeltaLine current={data.applications.current30d} delta={appsDelta} unit="đơn trong 30 ngày" />
-                            </div>
-                            <div className="flex flex-col gap-1">
-                                <span className="text-sm text-tertiary">Kết quả công bố (30 ngày)</span>
-                                <span className="tabular text-display-xs font-semibold text-primary">{formatNumber(data.publishedResults.current30d)}</span>
-                                <DeltaLine current={data.publishedResults.current30d} delta={resultsDelta} unit="so với 30 ngày trước" hideCount />
-                            </div>
-                        </div>
-
-                        {statusRows.length === 0 ? (
-                            <p className="py-2 text-sm text-tertiary">Bạn chưa ứng tuyển bài toán nào.</p>
-                        ) : (
-                            <ul className="flex flex-col gap-2">
-                                {statusRows.map((row) => (
-                                    <li key={row.status}>
-                                        <Link
-                                            href={`/student/applications?status=${row.status}`}
-                                            className="flex items-center justify-between gap-3 rounded-lg px-2 py-1.5 transition hover:bg-primary_hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-                                        >
-                                            <StatusBadge kind="application" status={row.status} size="sm" />
-                                            <span className="tabular text-sm font-semibold text-primary">{formatNumber(row.count)}</span>
-                                        </Link>
-                                    </li>
-                                ))}
-                            </ul>
-                        )}
-                    </section>
-
-                    {/* Lịch phỏng vấn sắp tới */}
-                    <section aria-labelledby="interviews-heading" className="flex flex-col gap-4 rounded-xl bg-primary p-5 shadow-xs ring-1 ring-secondary">
-                        <div className="flex items-center justify-between gap-2">
-                            <h2 id="interviews-heading" className="text-md font-semibold text-primary">
-                                Lịch phỏng vấn sắp tới
-                            </h2>
-                            <Button href="/student/interviews" color="link-color" size="sm">
-                                Xem lịch
-                            </Button>
-                        </div>
-
-                        {data.upcomingInterviews.length === 0 ? (
-                            <EmptyState
-                                icon={Calendar}
-                                title="Chưa có lịch phỏng vấn"
-                                description="Các lịch hẹn phỏng vấn từ doanh nghiệp sẽ hiển thị tại đây để bạn xác nhận."
-                                className="py-6"
-                            />
-                        ) : (
-                            <ul className="divide-y divide-secondary">
-                                {data.upcomingInterviews.slice(0, 4).map((iv) => (
-                                    <li key={iv.id} className="flex flex-col gap-1.5 py-3 first:pt-0 last:pb-0">
-                                        <div className="flex items-start justify-between gap-2">
-                                            <Link
-                                                href="/student/interviews"
-                                                className="text-sm font-semibold text-primary hover:text-brand-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-                                            >
-                                                {iv.challengeTitle}
-                                            </Link>
-                                            <StatusBadge kind="interview" status={iv.status} size="sm" />
-                                        </div>
-                                        <p className="text-sm text-tertiary">{iv.companyName}</p>
-                                        <p className="tabular text-xs text-secondary">
-                                            {formatDateTime(iv.scheduledAt)} ({iv.durationMinutes} phút) · {iv.location}
-                                        </p>
-                                    </li>
-                                ))}
-                            </ul>
                         )}
                     </section>
                 </div>

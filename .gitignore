@@ -49,3 +49,5 @@ next-env.d.ts
 /test-results
 /docs/screenshots
 .vitest/
+/.screens
+/.pw-out.txt
